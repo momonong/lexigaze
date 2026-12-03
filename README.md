@@ -1,17 +1,17 @@
 # LexiGaze: Multimodal Eye-Gaze & Cognitive Load Integration Platform
 
-Webcam gaze tracking alone is often too inaccurate for high-fidelity reading research. **LexiGaze** solves this by fusing real-time neural eye-gaze tracking (where the user looks) with symbolic natural language processing cognitive load models (how difficult the text is) onto a shared coordinate reference frame.
+**agy 與團隊成員查閱研究時，先讀[實驗成果與分析總覽](REPORT.md)。** 目前進度、跨行定位瓶頸、逐區段防洩漏驗證與碩論草稿見 [12 月 3 日下午的開發摘要](AFTERNOON_SUMMARY.md)。同日的 WebEye 校正、閱讀時間消融與題庫審查見[夜間實驗報告](OVERNIGHT_EXPERIMENT_REPORT_20261203.md)。
 
-By mapping gaze coordinates directly to pixel-level bounding boxes of words, researchers can run higher-dimensional analysis, correcting gaze noise and identifying true processing bottlenecks during natural reading.
+LexiGaze 是英語閱讀研究原型。眼動研究介面把 webcam 座標、詞框與文字特徵對齊，用來檢查閱讀定位及其誤差。另一個本機閱讀工作區讓讀者鎖定作答、記錄信心、選擇複習項目，並可匯出與重開 JSON 紀錄。[閱讀工作區與分版本驗收](docs/CHI/2026-09-07-reading-learner-profile-core-v1.md)
 
 ---
 
 ## 🚀 Key Features
 
-* **Gaze Tracking & Personalization**: Real-time webcam gaze prediction utilizing MediaPipe face detection and a UniGaze-B16 ViT neural network, calibrated via a 9-point grid and customized regression model to eliminate user bias.
+* **Gaze Tracking & Personalization**: Real-time webcam gaze prediction using MediaPipe and UniGaze-B16, with a calibration grid and a person-specific regression model.
 * **Cognitive Load Analysis**: NLP analysis utilizing GPT-2 (English) and BERT (Chinese) to calculate word surprisal, contextual entropy, lexical frequency, and syntactic complexity.
 * **Multimodal Data Fusion**: Joint algorithms (Linear, Multiplicative, Attention-Gated, Sigmoid, Bayesian, and Reciprocal Rank Fusion) that combine gaze attention and cognitive features into a unified **Reading Difficulty Score (RDS)**.
-* **Cognitive Inspector**: Diagnoses user reading proficiency, words-per-minute (WPM), regression trends, English capability levels, and cognitive fatigue.
+* **Reading observations**: The research interface summarizes dwell and regression patterns. The learner workspace records answers and reflections. Personal proficiency, fatigue, and learning effects still require independent validation.
 
 ---
 
@@ -47,22 +47,21 @@ lexigaze/
 
 ## 📖 Documentation Sitemap
 
-To avoid mixed purposes, our documentation is structured as follows:
+研究現況、系統設計與操作分別由下列文件維護。
 
 | Document | Purpose | Key Contents |
 | :--- | :--- | :--- |
-| **[README.md](file:///home/ubuntu/projects/lexigaze/README.md)** | Project Landing Page | High-level overview, key features, folder structure, quick links. |
-| **[ARCHITECTURE.md](file:///home/ubuntu/projects/lexigaze/ARCHITECTURE.md)** | Technical Architecture | Subsystems, detailed perception/cognition data flows, JSON schemas. |
-| **[INSTRUCTION.md](file:///home/ubuntu/projects/lexigaze/INSTRUCTION.md)** | Operations & Walkthrough | Setup, step-by-step testing workflow, performance diagnostic guide. |
-| **[INSTRUCTION_DATA.md](file:///home/ubuntu/projects/lexigaze/INSTRUCTION_DATA.md)** | Distributed Setup | Setup guide for Ubuntu server and Windows laptop client. |
-| **[AGENT.md](file:///home/ubuntu/projects/lexigaze/AGENT.md)** | Developer Rules | Code quality standards, imports, relative API rules. |
-| **[CONTRIBUTING.md](file:///home/ubuntu/projects/lexigaze/CONTRIBUTING.md)** | Git Guidelines | Branch names, commit messages, and collaborative pull requests. |
+| [實驗成果與分析總覽](REPORT.md) | 研究現況 | OZ、WebEye、自有校正、GECO、跨語料文字模型、融合、題庫與閱讀紀錄。 |
+| [系統總覽](PROJECT_OVERVIEW.md) · [架構](ARCHITECTURE.md) | Technical architecture | Subsystems, pipelines, file and API schemas. |
+| [作品說明](docs/portfolio.md) | 專案簡介 | 適合第一次了解系統的人。 |
+| [操作與測試](INSTRUCTION.md) · [分散式設定](INSTRUCTION_DATA.md) | Operations | Local setup, reading workflow, Ubuntu server and Windows client. |
+| [開發規則](AGENT.md) · [Git 協作](CONTRIBUTING.md) | Development | Coding standards, branch names and contributions. |
 
 ---
 
 ## ⚡ Quick Start
 
-For detailed requirements and alternative installations (such as Standard `venv` or `conda`), please see **[INSTRUCTION.md](file:///home/ubuntu/projects/lexigaze/INSTRUCTION.md)**.
+For detailed requirements and alternative installations, see the [operations guide](INSTRUCTION.md).
 
 ### 1. Fast Setup with uv
 ```bash

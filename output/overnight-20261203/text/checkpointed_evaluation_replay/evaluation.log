@@ -1,0 +1,7 @@
+[invocation UTC start] 2026-12-02T20:22:40.8982940Z
+[OneStop] n=371443: fitting 5×5 held-out folds
+[OneStop] paired evaluation completed in 17.67s
+[GECO L2] n=359320: fitting 5×5 held-out folds
+[GECO L2] paired evaluation completed in 18.63s
+[evaluation complete] 36.34s → {TEXT_RUN}\checkpointed_evaluation_replay\text_ablation_summary.json
+[invocation UTC finish] 2026-12-02T20:23:23.1219655Z; exit=0

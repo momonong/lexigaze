@@ -1,0 +1,17 @@
+[invocation UTC start] 2026-12-02T20:13:21.3932564Z
+[CUDA preflight] NVIDIA GeForce RTX 5090 Laptop GPU, 581.57, 24463 MiB, 4453 MiB, PyTorch 2.13.0+cu130, CUDA 13.0
+
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 7515.95it/s]
+[CUDA causality smoke] {'right_padding_max_delta': 4.76837158203125e-07, 'same_prefix_future_change_delta': 4.76837158203125e-07, 'entropy_before_changed_current_token_delta': 0.0, 'forced_sliding_window_token_count': 40, 'prefix_tolerance_nats': 0.002, 'padding_tolerance_nats': 0.05}
+[onestop] CUDA windows 12/173, checkpoints reused 0
+[onestop] CUDA windows 132/173, checkpoints reused 0
+[onestop] CUDA windows 173/173, checkpoints reused 0
+[geco_l2] CUDA windows 12/588, checkpoints reused 0
+[geco_l2] CUDA windows 132/588, checkpoints reused 0
+[geco_l2] CUDA windows 252/588, checkpoints reused 0
+[geco_l2] CUDA windows 372/588, checkpoints reused 0
+[geco_l2] CUDA windows 492/588, checkpoints reused 0
+[geco_l2] CUDA windows 588/588, checkpoints reused 0
+[CUDA complete] 12.86s → {TEXT_RUN}\amp_deterministic\gpu_extraction.json
+[invocation UTC finish] 2026-12-02T20:13:36.1950689Z; exit=0

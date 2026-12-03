@@ -1,0 +1,49 @@
+{
+  "corpora": {
+    "onestop": {
+      "name": "OneStop",
+      "counts": {
+        "items": 20788,
+        "documents": 173,
+        "rows": 371443,
+        "readers": 180,
+        "texts": 30,
+        "excluded_first_words": 4859,
+        "excluded_nonpositive_or_missing": 206749
+      },
+      "source": {
+        "archive_sha256": "8883478946ee52381e7057683c9e84dc69fcea9054acc34f0c900463a6b546e9",
+        "csv_sha256": "7f6ddd9c9f0d2e94b179b33da7afa0f9d939ae8473d473f0c20721ecc609169b",
+        "identity_rows": 583051,
+        "display_items_sha256": "d5fa4b538ef78664a3739be2b1be05f417e18f9ba5e6a85e2622a8b71e98aaa0",
+        "source": "{CORPUS_ROOT}/onestop/raw/ia_Paragraph_ordinary.csv.zip"
+      },
+      "items_file": "onestop_items.csv.gz",
+      "items_sha256": "826809069fcd8039b6ca02e7d8ebb359e0a786c221331eb4382456e0a0f35413",
+      "rows_file": "onestop_rows.csv.gz",
+      "rows_sha256": "0f1eadfe60ec3ab5f6c0237531d21fb2fdc7bc7432677bcbd8c0620cdc654b53"
+    },
+    "geco_l2": {
+      "name": "GECO L2",
+      "counts": {
+        "items": 56411,
+        "documents": 588,
+        "rows": 359320,
+        "readers": 19,
+        "texts": 588,
+        "excluded_first_words": 5566,
+        "excluded_nonpositive_or_missing": 169268
+      },
+      "source": {
+        "csv_sha256": "cd551640cfd122b5e360d70c12998798125e7485c6deb900bc71b8e591c59b87",
+        "identity_rows": 534154,
+        "source": "{CORPUS_ROOT}/geco/L2ReadingData.csv"
+      },
+      "items_file": "geco_l2_items.csv.gz",
+      "items_sha256": "658b8d51f10ce7b5372f38c675472abeda064e96cbf6a12d50b85a6cd10df998",
+      "rows_file": "geco_l2_rows.csv.gz",
+      "rows_sha256": "c60f6870bd3cf253826dab7b4c46d797fec420783ad1f046035d6f368d04c976"
+    }
+  },
+  "wall_seconds": 31.534302899963222
+}

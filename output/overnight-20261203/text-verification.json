@@ -1,0 +1,18 @@
+{
+  "metric_rows": 56,
+  "ci_endpoints": 112,
+  "fold_cells": 50,
+  "corpora": {
+    "onestop": {
+      "oof_rows_once": 371443,
+      "readers": 180,
+      "texts": 30
+    },
+    "geco_l2": {
+      "oof_rows_once": 359320,
+      "readers": 19,
+      "texts": 588
+    }
+  },
+  "largest_absolute_difference": 3.3306690738754696e-16
+}

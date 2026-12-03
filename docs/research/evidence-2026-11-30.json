@@ -1,0 +1,410 @@
+{
+  "as_of": "2026-11-30",
+  "description": "本機與跨專案來源的彙總摘錄。路徑由 LexiGaze 根目錄解析，雜湊對應本次讀到的原始檔案位元組。aggregate_fields 的鍵為來源 JSON Pointer。",
+  "project_main_revision": "e3e84861908af61a6772b119dd6757a34d8b16b6",
+  "roots": {
+    "lexigaze": ".",
+    "research_workspace": ".tmp/workspaces/webcam-gaze-measurement-ceiling-v1",
+    "thesis": "../thesis"
+  },
+  "research_workspace_base": "93d845d4d7dc8d3e900e8533bf92e6401e338ca1",
+  "research_workspace_version_note": "含未提交研究產物，以當次檔案雜湊辨識。其他 checkout 可直接使用本檔保存的彙總。",
+  "oz_round1_validation": {
+    "job_id": "375358",
+    "reported_on": "2026-10-07",
+    "source_kind": "使用者貼回的實際終端輸出。保留方法、分母與彙總，逐筆預測、checkpoint 和 scheduler 原始附件未在本次取得。",
+    "scheduler_summary": {
+      "command": "sacct",
+      "job_state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:01:22"
+    },
+    "remote_artifact_record": {
+      "date": "2026-11-23",
+      "sha256": "0b1a12e51af904bb5d7b293ffdab4b9fd8af872ac3614949f033025208fb4ecd",
+      "finding": "清理紀錄確認該次實驗的遠端目錄 lexigaze-oz-round1-v1 已移除。"
+    },
+    "split_source": "oz_split",
+    "scope": "OZ validation。讀者分組留出，35 個 item 跨組重複，每筆判定人工標註的文字行。",
+    "methods": [
+      {
+        "method": "hmm",
+        "data_kind": "real_oz",
+        "device": "cpu",
+        "parameter_count": 7,
+        "training_trials": 679,
+        "validation_trials": 204,
+        "epochs_ran": 0,
+        "best_epoch": null,
+        "validation_status": "COMPLETE",
+        "pooled_accuracy": 0.9877365632096896,
+        "participant_macro_accuracy": 0.9873460723272416,
+        "rows": {
+          "correct": 19572,
+          "eligible": 19815,
+          "failed": 0,
+          "ineligible": 466,
+          "requested": 20281,
+          "scored": 19815
+        }
+      },
+      {
+        "method": "nearest",
+        "data_kind": "real_oz",
+        "device": "cpu",
+        "parameter_count": 0,
+        "training_trials": 679,
+        "validation_trials": 204,
+        "epochs_ran": 0,
+        "best_epoch": null,
+        "validation_status": "COMPLETE",
+        "pooled_accuracy": 0.9885944991168307,
+        "participant_macro_accuracy": 0.9879415506342569,
+        "rows": {
+          "correct": 19589,
+          "eligible": 19815,
+          "failed": 0,
+          "ineligible": 466,
+          "requested": 20281,
+          "scored": 19815
+        }
+      },
+      {
+        "method": "transformer",
+        "data_kind": "real_oz",
+        "device": "cuda:0",
+        "parameter_count": 283265,
+        "training_trials": 679,
+        "validation_trials": 204,
+        "epochs_ran": 27,
+        "best_epoch": 22,
+        "validation_status": "COMPLETE",
+        "pooled_accuracy": 0.9929851122886701,
+        "participant_macro_accuracy": 0.9923867885794427,
+        "rows": {
+          "correct": 19676,
+          "eligible": 19815,
+          "failed": 0,
+          "ineligible": 466,
+          "requested": 20281,
+          "scored": 19815
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "measurement_ceiling",
+      "root": "research_workspace",
+      "path": "docs/experiments/results/2026-08-10-webcam-gaze-measurement-ceiling-v1.json",
+      "sha256": "24202d8a00d6382fa97d2e95b350525993e357596c8d49921ffdf7944e51c7f4",
+      "aggregate_fields": {
+        "/status": "failed_integrity_gate",
+        "/measurement_status": {
+          "fixed_target_receipt_integrity": "diagnostic_only_unverified",
+          "geometry": "failed_integrity_gate",
+          "geometry_provenance": "failed_integrity_gate",
+          "overall": "failed_integrity_gate",
+          "uncertainty": "not_evaluable_receipts_unavailable"
+        },
+        "/decision": {
+          "eligible_claim": "none",
+          "fresh_confirmation_required": true,
+          "integrity_gate_passed": false,
+          "line_or_word_accuracy_claimed": false,
+          "production_model_changed": false,
+          "promotion_authorized": false,
+          "quality_band_changed": false
+        }
+      }
+    },
+    {
+      "id": "participant_inventory",
+      "root": "research_workspace",
+      "path": "docs/CHI/experiments/2026-08-18-current-data-inventory-v1.json",
+      "sha256": "47db53ad80012c3f5472ad4b5172dac3f7c8ead8cfc83ae7bb8aade7c9918b1b",
+      "aggregate_fields": {
+        "/evidence_cut_revision": "a0c337f",
+        "/status": "diagnostic_ready",
+        "/data_volume/summary_counts": {
+          "completed_session_count": 1,
+          "eligible_reading_gaze_count": 0,
+          "eligible_validation_gaze_count": 0,
+          "excluded_session_count": 0,
+          "gaze_excluded_session_count": 1,
+          "participant_count": 1,
+          "passage_count": 6,
+          "passage_family_count": 6,
+          "passage_rows_count": 6,
+          "reading_telemetry_unverified_count": 649,
+          "reading_video_count": 6,
+          "session_count": 1,
+          "word_layout_count": 708,
+          "word_review_count": 48
+        },
+        "/label_distribution/label_counts": {
+          "no_review": 39,
+          "review_needed": 2,
+          "unsure": 7
+        }
+      }
+    },
+    {
+      "id": "e0_simulation",
+      "root": "research_workspace",
+      "path": "docs/CHI/experiments/2026-08-25-e0-feasibility-simulation-v1.json",
+      "sha256": "648c6490c01ee42c7c1ab169502b358201ce3f626908dae2f26a79e32fc33f4e",
+      "aggregate_fields": {
+        "/decision": "STOP_E0_NOT_FEASIBLE_UNDER_CURRENT_CAP",
+        "/current_cap/participants_total": 3,
+        "/current_cap/families_total": 6,
+        "/current_cap/maximum_rows": 18,
+        "/current_cap/structurally_evaluable": false,
+        "/formal_minimum_participant_n": null
+      }
+    },
+    {
+      "id": "calibration_reuse",
+      "root": "research_workspace",
+      "path": "docs/experiments/results/2026-09-07-calibration-reuse-readiness-v1.json",
+      "sha256": "6a39b75f079b5fc1389be7239d099f9c65b9de89632dab2986f3c11202fcf1c5",
+      "aggregate_fields": {
+        "/status": "audit_only",
+        "/comparison_run": false,
+        "/audits/0/status": "not_ready",
+        "/audits/0/summary/sessions": 85,
+        "/audits/0/summary/repeat_labels": 1,
+        "/audits/0/summary/independent_capture_runs_for_repeat_labels": 2,
+        "/audits/0/summary/provenance_conflicts": 1,
+        "/audits/1/status": "not_ready"
+      }
+    },
+    {
+      "id": "oz_split",
+      "root": "research_workspace",
+      "path": "data/line_assignment_v1/oz-split-001.json",
+      "sha256": "24dcb9a08160ed269ddd2d9aaef0cd2d6f113251748ccd2e56ee0d93a0094981"
+    },
+    {
+      "id": "oz_pilot",
+      "root": "research_workspace",
+      "path": "data/oz_pilot_v1/run-001/results.json",
+      "sha256": "7a4b85e5623e662a11179413e7693365142328b733c2d15dfd9dbcaa7105aa94",
+      "aggregate_fields": {
+        "/aggregate/requested_trials": 3,
+        "/aggregate/eligible_rows": 406,
+        "/aggregate/A/correct": 389,
+        "/aggregate/B/correct": 402,
+        "/aggregate/paired": {
+          "A_only": 4,
+          "B_only": 17,
+          "both_correct": 385,
+          "both_wrong": 0
+        },
+        "/aggregate/B_minus_A_percentage_points": 3.2019704433497553
+      }
+    },
+    {
+      "id": "nano5_synthetic",
+      "root": "research_workspace",
+      "path": "data/oz_round1_v1/smoke375298-receipt.json",
+      "sha256": "bf265da8d10ff59a661e00d7475c9426446f62f8dbc5a393db6405cacaf337be",
+      "aggregate_fields": {
+        "/validation/status": "CUDA_ENGINEERING_PASS",
+        "/verified_artifacts": 63,
+        "/result/data_kind": "synthetic",
+        "/result/parameter_count": 10049,
+        "/result/optimizer_steps": 4,
+        "/result/gpu_computation": true
+      }
+    },
+    {
+      "id": "oz_local_package",
+      "root": "research_workspace",
+      "path": "data/oz_round1_v1/reviewed/delivery.json",
+      "sha256": "82202005a3a8d6b19773e72981024cbfca5e5af8c165a6be1aa1f2835ceab100",
+      "aggregate_fields": {
+        "/status": "LOCAL_PREPARED",
+        "/split_identity": "c5a0b7b09baf77a77abae1d7d6814b0b3d4f4c1be1f9d7763d848ae14f820267",
+        "/validation/test_payload_files": 0
+      },
+      "scope_note": "本機封裝完成時的紀錄。正式執行的 validation 彙總另見本檔 oz_round1_validation。"
+    },
+    {
+      "id": "raw_trace_feasibility",
+      "root": "research_workspace",
+      "path": "data/webeye_pairing_v1/feasibility-3x2-20261009-002/summary.json",
+      "sha256": "d35b17bc0dde6abc66502c021d3a482e78866cf59370f41b85f03a01acbbf86e",
+      "aggregate_fields": {
+        "/status": "FEASIBILITY_DIAGNOSTICS_ONLY",
+        "/requested_trial_slots": 6,
+        "/diagnostic_completed": 6,
+        "/actual_aoi_evaluable_trials": 0,
+        "/formal_block_accuracy": null
+      }
+    },
+    {
+      "id": "eott_webeye",
+      "root": "research_workspace",
+      "path": "data/paired_reading_sample_v1/run-20261009-001/verification.json",
+      "sha256": "0bba17bedca167a2c2587442db4b9e6aeaeb1be09cd468c9d5e5c57bf7d9af4a",
+      "aggregate_fields": {
+        "/status": "PARTIAL_DELIVERY_VERIFIED_FORMAL_SCORE_NOT_EVALUABLE",
+        "/formal_accuracy_null": "PASS"
+      }
+    },
+    {
+      "id": "english_source_table",
+      "root": "research_workspace",
+      "path": "data/webeye_word_reference_v1/english-20261009-001/benchmark-v2/audit.json",
+      "sha256": "4db042d4b0569258df7dc9697b880e1712e414fcdee5ea55adf1593e28adc1f4",
+      "aggregate_fields": {
+        "/rows": 310931,
+        "/participant_count": 22,
+        "/trial_count": 2103,
+        "/task_rows": {
+          "Single_line_sentences": 76010,
+          "Freq_sentences": 234921
+        },
+        "/task_trials": {
+          "Single_line_sentences": 800,
+          "Freq_sentences": 1303
+        },
+        "/split_rows": {
+          "train": 210881,
+          "validation": 43052,
+          "test": 56998
+        },
+        "/test_quality_audited_but_agreement_not_computed": true
+      }
+    },
+    {
+      "id": "english_word_reference",
+      "root": "research_workspace",
+      "path": "data/webeye_word_reference_v1/english-20261009-001/untreated-baseline-v2.json",
+      "sha256": "82a3d1959ea0da3dc3bb811b11c46449116dac12a6e714101f15ef3b68d6fcbf",
+      "aggregate_fields": {
+        "/source_sha256": "233adae07757a138e236246d6d79f609fafd9b261fa87dffe07ccd88ce94cdb4",
+        "/validation/Freq_sentences/pooled/requested": 32392,
+        "/validation/Freq_sentences/pooled/eligible": 29282,
+        "/validation/Freq_sentences/pooled/correct": 6119,
+        "/validation/Freq_sentences/pooled/primary_agreement": 0.20896796666894338,
+        "/validation/Freq_sentences/participant_macro/primary_agreement": 0.19697598371802483,
+        "/validation/Single_line_sentences/pooled/requested": 10660,
+        "/validation/Single_line_sentences/pooled/eligible": 10008,
+        "/validation/Single_line_sentences/pooled/correct": 3855,
+        "/validation/Single_line_sentences/pooled/primary_agreement": 0.38519184652278177,
+        "/validation/Single_line_sentences/participant_macro/primary_agreement": 0.37269528547850034,
+        "/test": {
+          "status": "FROZEN_UNSCORED",
+          "agreement": null
+        }
+      }
+    },
+    {
+      "id": "correction_package",
+      "root": "research_workspace",
+      "path": "data/webeye_correction_v1/20261009-001/verification.json",
+      "sha256": "c9846d4628d57445fd2b7b28fa9ae1b5386aea3921f81e798d137719c6127ff7",
+      "aggregate_fields": {
+        "/status": "OFFLINE_TRAINING_PACKAGE_ENGINEERING_PASS_PENDING_GPU_RESEARCH",
+        "/tests": 12,
+        "/C_parameter_count": 12096,
+        "/candidate_coverage": {
+          "train": {
+            "requested": 160422,
+            "reference_missing": 8942,
+            "reference_eligible": 151480,
+            "representable": 151255,
+            "unrepresentable": 225
+          },
+          "validation": {
+            "requested": 32392,
+            "reference_eligible": 29282,
+            "representable": 29243,
+            "reference_missing": 3110,
+            "unrepresentable": 39
+          }
+        },
+        "/gpu_used": false,
+        "/job_id": null,
+        "/no_test_agreement": true
+      }
+    },
+    {
+      "id": "word_frequency_duration",
+      "root": "research_workspace",
+      "path": "data/webeye_duration_audit_v1/train-20261012-001/delivery-results/summary.json",
+      "sha256": "f0cb5504e96012141717d0edbdfa59e99a6564527716caf1a7e6e8dab4fdc5e5",
+      "aggregate_fields": {
+        "/participants": 16,
+        "/trials": 943,
+        "/rows": {
+          "requested": 160422,
+          "reference_missing": 8942,
+          "web_confidence_zero": 3545,
+          "reference_eligible": 151480,
+          "visit_eligible": 151480,
+          "unique_occurrence": 151255,
+          "frequency_present": 150791,
+          "frequency_reliable": 150593,
+          "web_outside_assumed_viewport": 5359,
+          "unmapped_reference": 225,
+          "frequency_OOV": 464,
+          "frequency_source_conflict": 198
+        },
+        "/visits/visits": 17511,
+        "/visits/single_sample": 4287,
+        "/visits/bounded_intervals": 11177,
+        "/visits/chunk_crossing_visits": 3746,
+        "/target_diagnostics/OLS/zipf_coefficient": -0.014928539126100093,
+        "/target_diagnostics/OLS/n_trial_rows": 873,
+        "/target_diagnostics/OLS/leave_one_participant_out_coefficient_range": [
+          -0.046820944210930304,
+          0.010049453720874846
+        ],
+        "/target_diagnostics/OLS/sign_stable": false,
+        "/verdicts": {
+          "time": "SUPPORTED_FOR_PILOT",
+          "all_word_frequency": "SUPPORTED_FOR_PILOT",
+          "correction_effect": "UNKNOWN"
+        }
+      }
+    },
+    {
+      "id": "duration_verification",
+      "root": "research_workspace",
+      "path": "data/webeye_duration_audit_v1/train-20261012-001/verification.json",
+      "sha256": "4c306884239f4d33cca50b2bdba242ad15e32e0af2b5f5ade407e8c6e08b133d",
+      "aggregate_fields": {
+        "/status": "TRAIN_AUDIT_SPEC_COMPLETE_PENDING_MAIN_REVIEW",
+        "/tests": 8,
+        "/train_only_read_guard_and_no_torch": "PASS"
+      }
+    },
+    {
+      "id": "portable_record_tests",
+      "root": "research_workspace",
+      "path": ".tmp/reading-records-20261026-evidence/release-python-unittest.txt",
+      "sha256": "5036b0740eab0531863d6e8a5f26b3c351c25f0709e75ad1fddf37c64aba894d"
+    },
+    {
+      "id": "item_audit",
+      "root": "thesis",
+      "path": "reports/overnight-20261026/lexigaze/item-audit.md",
+      "sha256": "34909b6cd76f97db0dc68331b5daaabed90bc4447e121db7e3d48ced8334d2d4"
+    },
+    {
+      "id": "split_demonstration",
+      "root": "thesis",
+      "path": "reports/overnight-20261026/lexigaze/synthetic-split-results.json",
+      "sha256": "2349b227bffb21118096f86d168f5a2f554bd7d764136eff2a02e61acad0d57c"
+    },
+    {
+      "id": "fallback_analysis",
+      "root": "thesis",
+      "path": "reports/overnight-20261026/lexigaze/coverage-utility-decision.md",
+      "sha256": "50dfae454bce6bf54e3e23a30f501090005c27bfffddbd4b86da92253b12c928"
+    }
+  ]
+}

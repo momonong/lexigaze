@@ -1,0 +1,25 @@
+{
+  "source_snapshot_date": "2026-11-30",
+  "source_snapshot_sha256": "a4ea01749b07392bd29571d88e4ab61e0183d0c0fa28a9d7d93f827bf5b08ed7",
+  "oz_validation": {
+    "method": "transformer",
+    "job_id": "375358",
+    "eligible": 19815,
+    "correct": 19676,
+    "requested": 20281,
+    "readers": 6,
+    "unit": "one fixation with an eligible reference line",
+    "split": "participant-held-out validation, repeated materials"
+  },
+  "webeye_untreated": {
+    "eligible": 29282,
+    "correct": 6119,
+    "requested": 32392,
+    "readers": 3,
+    "participant_macro_accuracy": 0.19697598371802483,
+    "source_sha256": "82a3d1959ea0da3dc3bb811b11c46449116dac12a6e714101f15ef3b68d6fcbf",
+    "source_relative_to_research_checkout": "data/webeye_word_reference_v1/english-20261009-001/untreated-baseline-v2.json",
+    "unit": "one eligible webcam sample, strict author word position and string",
+    "split": "Freq_sentences, participant-held-out validation"
+  }
+}

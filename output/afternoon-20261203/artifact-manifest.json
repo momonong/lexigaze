@@ -1,0 +1,162 @@
+{
+  "schema": "lexigaze-research-artifact-manifest-v1",
+  "as_of_local_date": "2026-12-03",
+  "period": "afternoon",
+  "time_zone": "Asia/Taipei",
+  "base_commit": "70a4102f18b643ae75763aeafcb9cc2b95e48297",
+  "overview": "REPORT.md",
+  "handoff": "AFTERNOON_SUMMARY.md",
+  "agy_entry": "GEMINI.md",
+  "digest_basis": "SHA-256 of the published file bytes, fixed by repository attributes.",
+  "files": [
+    {
+      "path": "AFTERNOON_SUMMARY.md",
+      "bytes": 8523,
+      "sha256": "69f2797db0385834ff3ce2fd8faf906b2793913902f5c3db2f0c6ef33326b6d4"
+    },
+    {
+      "path": "AGENT.md",
+      "bytes": 3750,
+      "sha256": "75c2ef87f1060d6198a3deaa8fb867efbe4cd9deff1f5671ff1acac8ea2a6d85"
+    },
+    {
+      "path": "GEMINI.md",
+      "bytes": 1112,
+      "sha256": "063f49e6784d4a7c30ace31d053bea67846ee2267c752a08c838a4486df7a028"
+    },
+    {
+      "path": "PROJECT_OVERVIEW.md",
+      "bytes": 40331,
+      "sha256": "1d5cef74374a49d10e04c40dce0b8dfcaf75096d5508075d1f92738675023cb2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5039,
+      "sha256": "e4b841d50f072c4e37a8288e74bfe15bb7c85877ba61a7f2c47aefb42036bf4b"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 29376,
+      "sha256": "d406bbf139f34a5d823c6b90a564b477403fa5a1fc4b8b20d56c1a3ef4950ba1"
+    },
+    {
+      "path": "docs/research/time_horizon_leakage_verification.txt",
+      "bytes": 8222,
+      "sha256": "c73a18b5f7118af7608500185defc21920be1b7a2598911e6fb852b89f15d0b1"
+    },
+    {
+      "path": "docs/research/webeye_line_crossing_analysis_20261203.md",
+      "bytes": 10579,
+      "sha256": "3ffed7a31e5b5f02d8c93f1ac09abca58fa0b74a8d6799504d1e72048f6ca764"
+    },
+    {
+      "path": "docs/thesis_draft_l0_measurement_ceiling.md",
+      "bytes": 10801,
+      "sha256": "e3a013b0984fa9f5612cde06659d2e6a913c57cbe57cb7ec97999a2a3a4e7831"
+    },
+    {
+      "path": "figures/webeye_line_crossing_error_dist.png",
+      "bytes": 397783,
+      "sha256": "f0a6f0abbbaa1da75f8ebcadb539165d2bfd5e15a5399efb69245c8b27bfecd0"
+    },
+    {
+      "path": "output/afternoon-20261203/time-horizon/sequential-synthetic-manifest.json",
+      "bytes": 13689,
+      "sha256": "42f38ab429b26c21a68906776b2653721cd8fbcf13d1ee6a2b4c4538a7bd46b7"
+    },
+    {
+      "path": "output/afternoon-20261203/time-horizon/time-horizon-receipt.json",
+      "bytes": 26992,
+      "sha256": "dcbfcddc7c1770481c1bfddbac8826a3e331f207cc8bea029bea51b2ae96fb8c"
+    },
+    {
+      "path": "output/afternoon-20261203/time-horizon/trusted-synthetic-schedule.sha256",
+      "bytes": 65,
+      "sha256": "48a5b4f2521476f0ec157ed54b119009067c65cb05da29802095f9367a5d36e5"
+    },
+    {
+      "path": "output/afternoon-20261203/webeye/line_crossing_replay.json",
+      "bytes": 2898,
+      "sha256": "c09e100c1cafc429f3ce9407c0b99ea9ef9d3478f9bfb3c3282cb476922ed90a"
+    },
+    {
+      "path": "output/afternoon-20261203/webeye/line_crossing_summary.json",
+      "bytes": 23876,
+      "sha256": "fe8b0039bdad6b4d0954d9782b52d918e0c46facffbcf086db0522860ac45e8d"
+    },
+    {
+      "path": "scripts/analyze_webeye_line_crossing.py",
+      "bytes": 26367,
+      "sha256": "c5d1855c1e2d28e27b8a0e0cfcdc22af46fb98ae45334630dcb01a35fe68b994"
+    },
+    {
+      "path": "scripts/replay_time_horizon_admission.py",
+      "bytes": 18799,
+      "sha256": "eabdb6952d66760dcbad39a7373c952bdc50d8b18586f2078c85f0c9207b1a99"
+    },
+    {
+      "path": "scripts/test_analyze_webeye_line_crossing.py",
+      "bytes": 3574,
+      "sha256": "cf7fcf0a8c98c98c4a0ba77ee0579efa792b1ef213a9670688eb8d40ba085ace"
+    },
+    {
+      "path": "scripts/test_verify_prediction_schema.py",
+      "bytes": 26839,
+      "sha256": "835bea13d5895a6a5b3d8c7907f857587489317bdc291f7d1a91cb1ad654485e"
+    },
+    {
+      "path": "scripts/verify_prediction_schema.py",
+      "bytes": 31995,
+      "sha256": "0a8981661aa7b6c54264f4ecd5bdd73ceadcff48bb5b0f35cd937ff3318fe4b9"
+    }
+  ],
+  "upstream": [
+    {
+      "path": "docs/research/evidence-2026-11-30.json",
+      "bytes": 15345,
+      "sha256": "a4ea01749b07392bd29571d88e4ab61e0183d0c0fa28a9d7d93f827bf5b08ed7"
+    },
+    {
+      "path": "docs/research/overnight-item-review-20261203.json",
+      "bytes": 8318,
+      "sha256": "b66adcc410d0cd782e767072b743a00bf538f2e24d81aa92aafb73f2a0e8ad3f"
+    },
+    {
+      "path": "output/overnight-20261203/artifact-manifest.json",
+      "bytes": 17239,
+      "sha256": "af3d5105fd66b695ea026017ae081be787dead5cabd09881bdc054f28f457f46"
+    },
+    {
+      "path": "output/overnight-20261203/reference-baselines.json",
+      "bytes": 961,
+      "sha256": "2229e825398ac12ce649a07a10330e10c997660327a79cd610b65c73fec5c6f7"
+    },
+    {
+      "path": "output/overnight-20261203/text/text_ablation_metrics.csv",
+      "bytes": 6366,
+      "sha256": "3b6b445d1da77c5eb136173966a41e49dc5aa54b5e6e91083f5ee8aeea3463ed"
+    },
+    {
+      "path": "output/overnight-20261203/webeye/webeye_evaluation.json",
+      "bytes": 81445,
+      "sha256": "1ed7d0d10702425a60299e34c3c267d7a74fc377320742caddbc3404b1ed2f7d"
+    }
+  ],
+  "verification": {
+    "webeye_regression_tests_passed": 15,
+    "webeye_cuda_oom_fixture_exercised": true,
+    "time_window_regression_tests_passed": 22,
+    "frozen_v1_cli_results_matched": 20,
+    "full_schedule_vs_pre_reveal_prefix_targets_matched": 10,
+    "no_future_records_vs_full_targets_matched": 10,
+    "mutated_future_values_and_time_vs_full_targets_matched": 10,
+    "no_gaze_uses_same_p_targets": 10,
+    "no_independent_history_uses_same_t_targets": 10,
+    "unfrozen_target_refused": 10,
+    "direct_and_module_replay_identical_file_count": 3,
+    "public_replay_matches_original_cross_line_aggregate_and_png": true,
+    "public_time_window_replay_matches_all_original_routes": true
+  },
+  "edition": "public-portable",
+  "base_commit_role": "Original local overnight research revision"
+}

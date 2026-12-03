@@ -1,0 +1,139 @@
+{
+  "utc_started": "2026-12-02T20:13:22.233654+00:00",
+  "argv": [
+    "scripts/extract_text_features_5090.py",
+    "--snapshot",
+    "{GPT2_SNAPSHOT}",
+    "--run-dir",
+    "{TEXT_RUN}/amp_deterministic",
+    "--prepared-dir",
+    "{TEXT_RUN}",
+    "--batch-size",
+    "12",
+    "--precision",
+    "bfloat16",
+    "--seed",
+    "20261203"
+  ],
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "executable": "python",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "nvidia_smi_preflight": "NVIDIA GeForce RTX 5090 Laptop GPU, 581.57, 24463 MiB, 4453 MiB",
+  "pytorch": "2.13.0+cu130",
+  "cuda": "13.0",
+  "transformers": "5.14.1",
+  "attention": "sdpa",
+  "compute_precision": "bfloat16",
+  "determinism": {
+    "seed_python_numpy_torch_cuda": 20261203,
+    "torch_deterministic_algorithms": true,
+    "cublas_workspace_config": ":4096:8",
+    "python_hash_seed": "20261203"
+  },
+  "precision": {
+    "transformer_autocast": "bfloat16",
+    "weights": "float32",
+    "lm_head": "float32",
+    "log_softmax_and_entropy": "float32",
+    "tf32": false
+  },
+  "offline_only": true,
+  "snapshot": "{GPT2_SNAPSHOT}",
+  "model": {
+    "id": "gpt2",
+    "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "sha256": {
+      "config.json": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4",
+      "tokenizer.json": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+      "tokenizer_config.json": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f",
+      "model.safetensors": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707"
+    }
+  },
+  "causal_smoke": {
+    "right_padding_max_delta": 4.76837158203125e-07,
+    "same_prefix_future_change_delta": 4.76837158203125e-07,
+    "entropy_before_changed_current_token_delta": 0.0,
+    "forced_sliding_window_token_count": 40,
+    "prefix_tolerance_nats": 0.002,
+    "padding_tolerance_nats": 0.05
+  },
+  "startup_and_fingerprints_wall_seconds": 7.549902500002645,
+  "model_load_wall_seconds": 0.7406689999625087,
+  "corpora": {
+    "onestop": {
+      "version": 1,
+      "input_sha256": "826809069fcd8039b6ca02e7d8ebb359e0a786c221331eb4382456e0a0f35413",
+      "model": {
+        "id": "gpt2",
+        "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+        "sha256": {
+          "config.json": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4",
+          "tokenizer.json": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+          "tokenizer_config.json": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f",
+          "model.safetensors": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707"
+        }
+      },
+      "extractor_sha256": "3328a97dbf4403d593630c4f9d34f2403cdad64602132f0f888c6dcdcfefe3cf",
+      "window_capacity": 1024,
+      "left_context_on_window_restart": 256,
+      "configured_window_batch": 12,
+      "configured_logits_chunk": 192,
+      "windows": 173,
+      "tokens": 26834,
+      "compute_precision": "bfloat16",
+      "seed": 20261203,
+      "torch_deterministic_algorithms": true,
+      "feature_file": "onestop_gpt2_features.csv.gz",
+      "feature_sha256": "4ea121aff9ffe0b400323f693773d4f4578d742516a0d4f73a06f5b98c109d7b",
+      "documents": 173,
+      "items": 20788,
+      "max_document_tokens": 221,
+      "documents_requiring_sliding_windows": 0,
+      "blocks_reused_this_invocation": 0,
+      "blocks_total": 15,
+      "peak_allocated_bytes": 661723648,
+      "peak_reserved_bytes": 775946240,
+      "completed_block_wall_seconds_including_all_invocations": 0.543538500322029,
+      "oom_retries": []
+    },
+    "geco_l2": {
+      "version": 1,
+      "input_sha256": "658b8d51f10ce7b5372f38c675472abeda064e96cbf6a12d50b85a6cd10df998",
+      "model": {
+        "id": "gpt2",
+        "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+        "sha256": {
+          "config.json": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4",
+          "tokenizer.json": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+          "tokenizer_config.json": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f",
+          "model.safetensors": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707"
+        }
+      },
+      "extractor_sha256": "3328a97dbf4403d593630c4f9d34f2403cdad64602132f0f888c6dcdcfefe3cf",
+      "window_capacity": 1024,
+      "left_context_on_window_restart": 256,
+      "configured_window_batch": 12,
+      "configured_logits_chunk": 192,
+      "windows": 588,
+      "tokens": 75241,
+      "compute_precision": "bfloat16",
+      "seed": 20261203,
+      "torch_deterministic_algorithms": true,
+      "feature_file": "geco_l2_gpt2_features.csv.gz",
+      "feature_sha256": "cff049a89c5eaa4ea9a7ff7737067b354a4ac402f20bf6551c0d5053422be6b6",
+      "documents": 588,
+      "items": 56411,
+      "max_document_tokens": 176,
+      "documents_requiring_sliding_windows": 0,
+      "blocks_reused_this_invocation": 0,
+      "blocks_total": 49,
+      "peak_allocated_bytes": 654480896,
+      "peak_reserved_bytes": 775946240,
+      "completed_block_wall_seconds_including_all_invocations": 1.4986468004062772,
+      "oom_retries": []
+    }
+  },
+  "utc_completed": "2026-12-02T20:13:35.098719+00:00",
+  "wall_seconds": 12.864854300045408
+}
