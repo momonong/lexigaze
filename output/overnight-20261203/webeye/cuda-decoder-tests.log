@@ -1,0 +1,9 @@
+test_age_transport_matches_reference_at_heterogeneous_steps_and_overflow (test_webeye_cuda_decode_20261203.DecodeParity.test_age_transport_matches_reference_at_heterogeneous_steps_and_overflow) ... ok
+test_oom_reduces_batch_without_losing_or_repeating_segments (test_webeye_cuda_decode_20261203.DecodeParity.test_oom_reduces_batch_without_losing_or_repeating_segments) ... {"utc": "2026-12-02T20:41:51.548+00:00", "event": "decode_oom_retried", "next_microbatch": 1, "processed_segments": 0}
+ok
+test_segments_split_only_on_predictor_reset (test_webeye_cuda_decode_20261203.DecodeParity.test_segments_split_only_on_predictor_reset) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.087s
+
+OK

@@ -1,0 +1,113 @@
+LexiGaze Sequential Block Windowing 漏洩驗證
+2026-12-03 · L0 軟體驗證
+
+結論
+
+以原版閱讀工作區走完四區段、十次合成鎖答。舊版全域截止只讓第一段三題帶入
+合格的合成眼動。新版逐區段截止在相同合成閱讀流程中讓九題帶入合格眼動，
+一題使用同一份 P。移除全部眼動後，新版十題都使用同一份 P。移除未來候選
+資料前後，三個 arm 的實際投影內容及路由完全相同。
+
+截止與投影契約
+
+- 舊版 lexigaze-tpq-admission-draft-v1 的 manifest 與 CLI 入口原樣可重跑。
+  新版 lexigaze-tpq-admission-sequential-v2 使用同一個 --manifest，另由
+  呼叫端以 --schedule-sha256 供應獨立取得的可信時序 SHA-256。
+  Python 入口為 prediction_inputs(manifest, schedule_sha256=pin)。
+- manifest 的 schedule 固定讀者、場次、區段順序、文字 SHA-256、layout、
+  題目群組、題目位置和事件時序。先依 UTF-8、排序鍵、緊湊 JSON 及
+  ensure_ascii=False 計算 schedule digest，再與呼叫端持有的摘要比對。
+  研究端須從控制記錄獨立取得摘要。由待驗 manifest 自行計算的值只能重現
+  合成示例，無法驗證來源。程式核對聲明、對應與時序，來源真實性、可信時鐘、
+  授權與品質門的真實獨立性仍需外部證據。
+- 每段依序解鎖、完成閱讀、freeze，再逐題揭示與鎖答。已發生事件必須構成
+  連續前綴。已有當段 freeze 時，同段全部目標共享第一題揭示之前的截止，
+  所有本段揭題／鎖答與後段事件可為 null。完整時序回放得到相同投影。
+  未完成、未 freeze、時間倒序、事件序倒序或時序摘要錯配皆拒絕。
+- 事件的帶時區時間須單調不減，事件序嚴格遞增。候選與 freeze 同時刻時，
+  必須有較小的事件序且與已固定時間序一致。序號等於 freeze 或時間晚到，
+  均不得准入。時間未知的候選排除。候選須於來源區段首次揭題前取得。
+- T 投影當段已解鎖文字與目標位置，以及符合相同場次和時間條件的前段
+  文字。舊版詞位為必要值，新版允許文章理解題的詞位同為 null。文字需
+  對上固定區段摘要，目標詞位使用 Python Unicode code point。
+- P 在同一份 T 上加入合格的獨立支持統計。限同讀者、早於本次閱讀開始
+  鎖定、在該目標截止前可用且無內容群重疊的授權外場次支持。無合格支持時
+  使用同一份 T。當次所有答題、信心、回饋、個別答案及結果均不進模型。
+- Q 只加合法來源眼動。需有已准入的來源文字、同讀者同場次、來源區段
+  布局、來源目標位置、讀取視窗內的觀察起訖、在截止前可用、獨立感測誤差
+  品質門，以及已驗證的時鐘與 layout 綁定。當段眼動必須對應該目標，
+  前段眼動按自己的詞位投影。同一查詢可保留合法候選並逐筆排除未來、
+  晚到與錯配等候選。當所有眼動皆無法使用時，整個 Q 使用該查詢已建好的
+  P_eff。若 P_eff 已回退至 T，合格眼動也不啟動尚未註冊的冷啟動 Q。
+- 文字或眼動在未來段，即使靜態文字已預放或聲稱較早取得，也無法改變
+  T/P/Q。各層固定欄位，存在題幹、答案、信心、回饋或其他未列欄位時拒絕。
+  CLI 只輸出准入理由與路由，沒有內容、個別作答或模型輸入。
+
+十次目標重放
+
+                                        拒絕基線    Q 用眼動    Q 回退 P    Q 回退 T
+v1 全域 cutoff，按閱讀解鎖提供文字       7/10        3/10        0/10        0/10
+v1 全域 cutoff，詞位文字預先封存          2/10        3/10        5/10        0/10
+v2 逐段 cutoff，無眼動                   0/10        0/10       10/10        0/10
+v2 逐段 cutoff，合成眼動                 0/10        9/10        1/10        0/10
+
+兩個 v1 情境均包含兩題無詞位的文章理解題，舊版基線拒絕。按解鎖提供文字時，
+五題後段詞題另因超過全域 cutoff 而拒絕。將五題後段詞題文字預先封存時，
+舊版可投影 P，但不准入五題當次眼動。兩個 v1 情境合計 20/20 項 CLI 結果
+與起點 70a4102 的舊 checker 相同，包含拒絕。
+
+新版兩情境各檢查 40 個文字候選，19 個准入、21 個未來區段排除。合成眼動
+情境檢查 62 個候選，33 個准入、29 個未來區段排除。分母是候選與目標的
+配對次數，同一來源可供多個後段目標，因此不是獨立樣本。第一段文章理解題
+沒有同題詞位眼動、也沒有前段眼動，因此回退 P。第二段文章理解題可使用
+第一段合法眼動。無眼動情境十題都保有同一個合格的合成獨立支持統計，可回退 P。
+
+CLI 額外對第二段第二題重放同段與前段合法來源、早報的未來來源、同序號
+截止、作答後觀察、未知觀察時間、時鐘未驗證、讀者錯配、時序調換及缺摘要。
+驗證已 freeze 但尚無揭題的事件前綴，與完整時序在該題的結果、投影完全一致，
+少了 freeze 即拒絕。專項回歸另覆蓋分開場次、目標／layout 錯位、時間倒序、
+未開／未完成、source text 缺失、P/T 冷啟動回退及禁用欄位。專項共 22/22 通過。
+
+交付時另對全部十個目標分別建立揭題前的時序前綴，逐題與整場結束後的結果
+比較。10/10 題的三組實際模型輸入與路由一致。分別移除未來候選，或改寫其
+文字、眼動值與可用時間，10/10 題的輸入與路由仍一致。逐題移除眼動，10/10
+回到同一份 P。移除獨立支持，10/10 回到同一份 T。移除當段 freeze，10/10 拒絕。
+
+來源與重現
+
+工作區來源為 e3e84861908af61a6772b119dd6757a34d8b16b6，執行前比對
+core/learner_workspace.py、core/objective_profile_walkthrough.py、
+core/objective_profile_walkthrough_v1.json 的固定 Git blob。以未修改的
+LearnerWorkspaceStore 重放兩篇文章與兩段新語境。投入合成時鐘、十次
+合成作答（含一題 IDK），並在實際問題出現的 store transition 記下時間。
+額外的 freeze、事件序、獨立支持、layout 與眼動數值是軟體測試用的合成聲明。
+
+同一份原生可攜 export 交給 --portable-record 後，四段、十次鎖答與一次
+IDK 通過順序審核。輸出 predictor_status=not_collected、research_evidence=false，
+research_use_admission=reject。直接交給 --manifest 則退出 2。
+完整可攜 export 僅在程序間傳遞，沒有持久化。
+
+從倉庫根目錄啟用專案的 Python，以下為 PowerShell 範例。驗證器只使用 Python
+標準函式庫，原實測版為 3.11.9。重放優先核對本版附帶的原生程式。如工作副本的來源有變，使用本地 Git 的固定 blob。v1 驗證器隨本專案的 output/overnight-20261203/verify_prediction_schema_v1.py 提供，執行時核對 SHA-256。
+
+  python -X utf8 -B -m unittest discover -s scripts -p test_verify_prediction_schema.py -v
+  python -X utf8 -B -m scripts.replay_time_horizon_admission
+  $evidence = 'output/afternoon-20261203/time-horizon'
+  $schedulePin = (Get-Content -Raw "$evidence/trusted-synthetic-schedule.sha256").Trim()
+  python -X utf8 -B scripts/verify_prediction_schema.py --manifest "$evidence/sequential-synthetic-manifest.json" --schedule-sha256 $schedulePin
+
+重播工具也可直接執行。兩種入口以獨立暫存目的地重播，產生的三份檔案逐位元相同。
+
+  python -X utf8 -B scripts/replay_time_horizon_admission.py
+
+證據與程式
+
+  output/afternoon-20261203/time-horizon/time-horizon-receipt.json
+  output/afternoon-20261203/time-horizon/sequential-synthetic-manifest.json
+  output/afternoon-20261203/time-horizon/trusted-synthetic-schedule.sha256
+  scripts/replay_time_horizon_admission.py
+  scripts/test_verify_prediction_schema.py
+  scripts/verify_prediction_schema.py
+
+本收據只驗證資料時序、投影與回退。未收集人類作答或眼動，未執行模型、
+量測品質驗證、預測效能、眼動增益、提示或學習成效實驗。

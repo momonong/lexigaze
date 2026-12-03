@@ -1,0 +1,21 @@
+{
+  "shared": {
+    "mu": 4.769318619911293,
+    "sigma": 1.18659404985002,
+    "slope": 0.0,
+    "zipf_center": 5.0
+  },
+  "zipf": {
+    "mu": 4.769318619911293,
+    "sigma": 1.18659404985002,
+    "slope": -0.14596491732388958,
+    "zipf_center": 5.0
+  },
+  "bounded_visits": 11144,
+  "bounded_visits_with_public_zipf": 11095,
+  "interval_nll_shared": 2.585516941133223,
+  "interval_nll_zipf": 2.572362501703822,
+  "method": "bounded L-BFGS-B train-only interval likelihood; freeze shared intercept and scale before fitting Zipf slope",
+  "split": "train",
+  "source_public_zipf_sha256": "c6a1b0521266796bd6f9d90fd04e7d96695320cfdcb7b276c84e066077961e75"
+}

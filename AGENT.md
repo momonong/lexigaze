@@ -4,13 +4,11 @@ This document defines guidelines, design principles, and coding standards for al
 
 ---
 
-## 🎯 Product Vision: Unobtrusive English Vocabulary Acquisition
+## 研究文件與產品方向
 
-LexiGaze is built to be a next-generation English learning system that merges **webcam-based eye-tracking** and **NLP cognitive text modeling** to enable effortless learning:
-* **Zero Disruption**: Instead of requiring readers to pause, highlight, or manually look up unfamiliar words, the system identifies vocabulary gaps *implicitly*.
-* **Fixation & Dwell Detection**: By analyzing real-time gaze trajectories (long dwell times, multiple fixations, and backward reading regressions), the system detects words where the reader is struggling.
-* **Linguistic Surprisal & Complexity**: Using NLP models (BERT, GPT-2), the system computes lexical surprisal and entropy to determine if the target word is complex or rare.
-* **Automated Vocabulary Book**: High-load words identified by the gaze-cognitive fusion pipeline are automatically compiled into a personalized vocabulary list. This allows readers to maintain their natural reading flow while building a study guide behind the scenes.
+實驗結果與資料來源統一從[實驗成果與分析總覽](REPORT.md)查找。採用結果時要帶上資料集、切分、評分單位、分母與原始來源。2026-12-03 下午的跨行分析、逐區段時間視窗、碩論草稿與收據見[開發摘要](AFTERNOON_SUMMARY.md)。較早的模型訓練、文字消融與題庫審查見[夜間實驗報告](OVERNIGHT_EXPERIMENT_REPORT_20261203.md)。
+
+LexiGaze 研究如何在英語閱讀任務中結合作答、信心、複習偏好及品質合格的眼動證據。系統能產生描述性閱讀紀錄。以個人資料預測下一次作答、選擇何時提示，以及提示能否改善學習，分別需要對應的驗證。[可攜閱讀工作區](docs/CHI/2026-09-07-reading-learner-profile-core-v1.md)
 
 ---
 
@@ -49,19 +47,8 @@ Ensure OpenCV face extraction processes do not rely on X11 display environments,
 
 ---
 
-## 🧠 Core Feature: Cognitive Ability Inspector Agent (Fully Implemented)
+## 閱讀行為與作答紀錄
 
-The **Cognitive Ability Inspector** is a fully realized, integrated core module that analyzes sequential reading trajectories to assess user cognitive load, vocabulary level, reading ability, and fatigue.
+研究介面的舊版 Cognitive Inspector 會摘要停留、回看與詞頻等觀測，並可產生 Markdown 報告。閱讀能力、注意力、疲勞、英語程度或 CEFR 等名稱是歷史介面中的啟發式標籤，其測量效度尚待建立。引用報告時應回到可觀測的事件、時間與資料品質。
 
-### Features & Capabilities
-1. **Gaze Trajectory & Saccade Sequence Analysis**: Evaluates chronological eye-tracking streams to compute:
-   * **Fixation Duration** (dwell time per word group) $\rightarrow$ Reflects **Cognitive Load**.
-   * **Fixation Count** (hit counts) $\rightarrow$ Reflects **Attention/Focus**.
-   * **Regression Count** (backtracking transitions) $\rightarrow$ Reflects **Comprehension Difficulty**.
-   * **Reread Count** (returning to previously read words) $\rightarrow$ Reflects **Vocabulary Difficulty**.
-   * **Dwell Time** (total region/paragraph duration) $\rightarrow$ Reflects **Overall Burden**.
-2. **Linguistic Diagnostic Profiles**: Correlates long fixations and regressions against word lexical characteristics (Zipf frequency) to determine:
-   * **Reading Ability Score & Level**: Measures words per minute (WPM), regression rates, and avg fixation duration.
-   * **English Proficiency Score & Level**: Evaluates if reader pauses are on rare technical words vs. common basic syntax.
-   * **Fatigue Level (Low/Medium/High)**: Compares average fixation times in the second half of reading vs. the first half.
-3. **Reports History & CRUD Panel**: Generates and persists detailed Markdown reports with actionable remedial advice to [`docs/cognitive_reports/`](file://D:/projects/lexigaze/docs/cognitive_reports/). The reading dashboard includes a history manager to reload, delete, or download reports.
+本機閱讀工作區保存閱讀完成時間、鎖定的選項、後續信心與自選複習。解讀時應區分不知道、缺答與未提供自評，並保留答案出現前後的時間順序。[資料意義與版本紀錄](docs/CHI/2026-09-07-reading-learner-profile-core-v1.md)

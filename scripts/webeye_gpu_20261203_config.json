@@ -1,0 +1,22 @@
+{
+  "schema": "webeye-gpu-20261203-v1",
+  "seeds": [17, 29, 43],
+  "window": 32,
+  "epochs": 3,
+  "effective_batch": 128,
+  "maximum_microbatch": 128,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "gap_reset_ms": 100,
+  "precision": "CUDA BF16 autocast; FP32 parameters, logits and loss",
+  "selection": "final epoch for all seeds; no validation model selection",
+  "hmm_sigma_px": [150, 120],
+  "geometry_transition_scale_px": 300,
+  "unknown_logit": -4,
+  "duration_age_step_ms": 25,
+  "duration_overflow_ms": 2000,
+  "duration_warm_start_ages_ms": [0, 50, 100, 200, 400],
+  "duration_lexical_model": "clip lognormal median 25–1500ms, shared train-fit scale and optional public centered Zipf slope; fit interval-censored unambiguous author-reference visits",
+  "privacy": "No test read, no predictions or private identifiers written; checkpoints and runtime output are local only"
+}

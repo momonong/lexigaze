@@ -1,0 +1,21 @@
+test_duration_mass_moves_once_and_can_reach_any_other_occurrence (test_webeye_eval_20261203.DurationBoundaries.test_duration_mass_moves_once_and_can_reach_any_other_occurrence) ... ok
+test_line_and_skip_confusion_are_distinct (test_webeye_eval_20261203.DurationBoundaries.test_line_and_skip_confusion_are_distinct) ... ok
+test_sensor_vectors_and_predictions_ignore_all_validation_reference_labels (test_webeye_eval_20261203.DurationBoundaries.test_sensor_vectors_and_predictions_ignore_all_validation_reference_labels) ... ok
+test_strict_label_winner_uses_summed_alias_probability (test_webeye_eval_20261203.DurationBoundaries.test_strict_label_winner_uses_summed_alias_probability) ... ok
+test_zipf_changes_only_source_durations_and_missing_has_shared_effect (test_webeye_eval_20261203.DurationBoundaries.test_zipf_changes_only_source_durations_and_missing_has_shared_effect) ... ok
+test_context_uses_only_previous_thirty_one_captures (test_webeye_gpu_20261203.WebEyeBoundaries.test_context_uses_only_previous_thirty_one_captures) ... ok
+test_loss_sums_duplicate_aliases_and_ignores_unsupported (test_webeye_gpu_20261203.WebEyeBoundaries.test_loss_sums_duplicate_aliases_and_ignores_unsupported) ... ok
+{"utc": "2026-12-02T20:12:43.916+00:00", "event": "training_start", "seed": 17, "utc_start": "2026-12-02T20:12:43.779+00:00", "epochs": 1, "windows": 4}
+{"utc": "2026-12-02T20:12:44.528+00:00", "event": "epoch_complete", "seed": 17, "epoch": 1, "updates": 1, "mean_minibatch_loss": 18.069076538085938, "wall_seconds": 0.612029799958691, "microbatch": 1}
+{"utc": "2026-12-02T20:12:44.579+00:00", "event": "training_end", "seed": 17, "cuda_start_utc": "2026-12-02T20:12:43.779+00:00", "cuda_end_utc": "2026-12-02T20:12:44.578+00:00", "wall_seconds": 0.7983700999757275, "peak_allocated_bytes": 67377664, "peak_reserved_bytes": 69206016, "checkpoint": "seed-17.pt", "checkpoint_sha256": "16c332273469769bec183090d6eb19d6ed57c09cba34bd00dd1c11861ef36013", "parameter_count": 11072, "weight_delta_l1": 11.053425211459398, "checkpoint_reload_logits_exact": true, "optimizer_steps": 1, "oom_retries": 0, "epochs": [{"epoch": 1, "updates": 1, "mean_minibatch_loss": 18.069076538085938, "wall_seconds": 0.612029799958691, "microbatch": 1}], "supervised_presentations": 32, "supervised_presentations_per_epoch": 32, "windows_per_epoch": 4}
+{"utc": "2026-12-02T20:12:44.588+00:00", "event": "training_start", "seed": 17, "utc_start": "2026-12-02T20:12:44.583+00:00", "epochs": 1, "windows": 4}
+{"utc": "2026-12-02T20:12:44.700+00:00", "event": "oom_retried", "seed": 17, "microbatch": 1, "completed_updates": 0}
+{"utc": "2026-12-02T20:12:44.738+00:00", "event": "epoch_complete", "seed": 17, "epoch": 1, "updates": 1, "mean_minibatch_loss": 18.069076538085938, "wall_seconds": 0.15013319998979568, "microbatch": 1}
+{"utc": "2026-12-02T20:12:44.782+00:00", "event": "training_end", "seed": 17, "cuda_start_utc": "2026-12-02T20:12:44.583+00:00", "cuda_end_utc": "2026-12-02T20:12:44.780+00:00", "wall_seconds": 0.19723169994540513, "peak_allocated_bytes": 67377664, "peak_reserved_bytes": 69206016, "checkpoint": "seed-17.pt", "checkpoint_sha256": "16c332273469769bec183090d6eb19d6ed57c09cba34bd00dd1c11861ef36013", "parameter_count": 11072, "weight_delta_l1": 11.053425211459398, "checkpoint_reload_logits_exact": true, "optimizer_steps": 1, "oom_retries": 1, "epochs": [{"epoch": 1, "updates": 1, "mean_minibatch_loss": 18.069076538085938, "wall_seconds": 0.15013319998979568, "microbatch": 1}], "supervised_presentations": 32, "supervised_presentations_per_epoch": 32, "windows_per_epoch": 4}
+test_optimizer_update_after_oom_replays_whole_effective_batch (test_webeye_gpu_20261203.WebEyeBoundaries.test_optimizer_update_after_oom_replays_whole_effective_batch) ... ok
+test_prediction_prefix_is_invariant_to_future_sensor_values (test_webeye_gpu_20261203.WebEyeBoundaries.test_prediction_prefix_is_invariant_to_future_sensor_values) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.177s
+
+OK
