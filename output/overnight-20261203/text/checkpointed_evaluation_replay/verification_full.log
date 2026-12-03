@@ -1,0 +1,5 @@
+[verification UTC start] 2026-12-02T20:23:36.6534486Z
+OneStop exact OOF coverage: 371443 fold min-max {'train_rows': (225139, 247861), 'test_rows': (12090, 18902), 'test_readers': (36, 36), 'test_texts': (6, 6), 'test_word_positions': (3307, 4841)}
+GECO L2 exact OOF coverage: 359320 fold min-max {'train_rows': (216608, 248034), 'test_rows': (7109, 17132), 'test_readers': (1, 4), 'test_texts': (117, 118), 'test_word_positions': (7109, 10361)}
+PASS 50 disjoint cells, exact original OOF row coverage, 56 independently recalculated estimates and paired intervals, output SHA-256
+[verification UTC finish] 2026-12-02T20:23:51.4254483Z; exit=0

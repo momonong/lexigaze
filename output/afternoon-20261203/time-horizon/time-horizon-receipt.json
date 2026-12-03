@@ -1,0 +1,1076 @@
+{
+  "evidence_scope": "software_only_synthetic_timing_support_and_gaze",
+  "frozen_verifier_commit": "70a4102f18b643ae75763aeafcb9cc2b95e48297",
+  "frozen_verifier_path": "output/overnight-20261203/verify_prediction_schema_v1.py",
+  "frozen_verifier_sha256": "b9f03f921c7c597c370ac8f48b28d68afd476ff9b90f39d7a92b5a51af4c1eac",
+  "per_target_routes": {
+    "v1_actual_text_availability": [
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "Q",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "ADMITTED",
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 1
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "Q",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "ADMITTED",
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 1
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "Q",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "ADMITTED",
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 1
+      },
+      {
+        "error": "Rejected: text.target_start must be an integer >= 0",
+        "exit_code": 2,
+        "target_block": 1
+      },
+      {
+        "error": "Rejected: text must be frozen before the global cutoff",
+        "exit_code": 2,
+        "target_block": 2
+      },
+      {
+        "error": "Rejected: text must be frozen before the global cutoff",
+        "exit_code": 2,
+        "target_block": 2
+      },
+      {
+        "error": "Rejected: text must be frozen before the global cutoff",
+        "exit_code": 2,
+        "target_block": 2
+      },
+      {
+        "error": "Rejected: text.target_start must be an integer >= 0",
+        "exit_code": 2,
+        "target_block": 2
+      },
+      {
+        "error": "Rejected: text must be frozen before the global cutoff",
+        "exit_code": 2,
+        "target_block": 3
+      },
+      {
+        "error": "Rejected: text must be frozen before the global cutoff",
+        "exit_code": 2,
+        "target_block": 4
+      }
+    ],
+    "v1_pre_staged_static_text": [
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "Q",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "ADMITTED",
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 1
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "Q",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "ADMITTED",
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 1
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "Q",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "ADMITTED",
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 1
+      },
+      {
+        "error": "Rejected: text.target_start must be an integer >= 0",
+        "exit_code": 2,
+        "target_block": 1
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "P",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "LATER_BLOCK_GAZE",
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 2
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "P",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "LATER_BLOCK_GAZE",
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 2
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "P",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "LATER_BLOCK_GAZE",
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 2
+      },
+      {
+        "error": "Rejected: text.target_start must be an integer >= 0",
+        "exit_code": 2,
+        "target_block": 2
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "P",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "LATER_BLOCK_GAZE",
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 3
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "P",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "LATER_BLOCK_GAZE",
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 4
+      }
+    ],
+    "v2_no_gaze": [
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "P",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "NOT_COLLECTED",
+        "gaze_reasons": [
+          "NOT_COLLECTED"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 1,
+        "text_reasons": [
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "P",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "NOT_COLLECTED",
+        "gaze_reasons": [
+          "NOT_COLLECTED"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 1,
+        "text_reasons": [
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "P",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "NOT_COLLECTED",
+        "gaze_reasons": [
+          "NOT_COLLECTED"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 1,
+        "text_reasons": [
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "P",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "NOT_COLLECTED",
+        "gaze_reasons": [
+          "NOT_COLLECTED"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 1,
+        "text_reasons": [
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "P",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "NOT_COLLECTED",
+        "gaze_reasons": [
+          "NOT_COLLECTED"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 2,
+        "text_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "P",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "NOT_COLLECTED",
+        "gaze_reasons": [
+          "NOT_COLLECTED"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 2,
+        "text_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "P",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "NOT_COLLECTED",
+        "gaze_reasons": [
+          "NOT_COLLECTED"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 2,
+        "text_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "P",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "NOT_COLLECTED",
+        "gaze_reasons": [
+          "NOT_COLLECTED"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 2,
+        "text_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "P",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "NOT_COLLECTED",
+        "gaze_reasons": [
+          "NOT_COLLECTED"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 3,
+        "text_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "P",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "NOT_COLLECTED",
+        "gaze_reasons": [
+          "NOT_COLLECTED"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 4,
+        "text_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED"
+        ]
+      }
+    ],
+    "v2_synthetic_gaze_fixture": [
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "Q",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "ADMITTED",
+        "gaze_reasons": [
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 1,
+        "text_reasons": [
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "Q",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "ADMITTED",
+        "gaze_reasons": [
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 1,
+        "text_reasons": [
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "Q",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "ADMITTED",
+        "gaze_reasons": [
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 1,
+        "text_reasons": [
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "P",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "NO_QUALIFIED_GAZE",
+        "gaze_reasons": [
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 1,
+        "text_reasons": [
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "Q",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "ADMITTED",
+        "gaze_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 2,
+        "text_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "Q",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "ADMITTED",
+        "gaze_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 2,
+        "text_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "Q",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "ADMITTED",
+        "gaze_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 2,
+        "text_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "Q",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "ADMITTED",
+        "gaze_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 2,
+        "text_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "FUTURE_BLOCK",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "Q",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "ADMITTED",
+        "gaze_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "FUTURE_BLOCK"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 3,
+        "text_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "FUTURE_BLOCK"
+        ]
+      },
+      {
+        "audit_scope": "software_only_declared_lineage_and_routing",
+        "effective_arms": {
+          "P": "P",
+          "Q": "Q",
+          "T": "T"
+        },
+        "exit_code": 0,
+        "gaze_reason": "ADMITTED",
+        "gaze_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED"
+        ],
+        "history_reasons": [
+          "ADMITTED"
+        ],
+        "provenance_verified_by_checker": false,
+        "target_block": 4,
+        "text_reasons": [
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED",
+          "ADMITTED"
+        ]
+      }
+    ]
+  },
+  "portable_record_audit": {
+    "audit_scope": "software_only_cutoff_and_time_order",
+    "blocks_started_at_or_after_cutoff": 3,
+    "content_integrity_status": "block_hashes_match",
+    "exit_code": 0,
+    "global_cutoff_matches_first_block": true,
+    "idk_observations": 1,
+    "observations": 10,
+    "predictor_status": "not_collected",
+    "reading_blocks": 4,
+    "research_evidence": false,
+    "research_use_admission": "reject",
+    "response_provenance_status": "unauthenticated",
+    "schema_version": "lexigaze-reading-record-v1"
+  },
+  "portable_record_manifest_exit_code": 2,
+  "python_version": "3.11.9",
+  "routes": {
+    "v1_actual_text_availability": {
+      "baseline_rejected": 7,
+      "gaze_candidate_reasons": {
+        "ADMITTED": 3
+      },
+      "planned_targets": 10,
+      "q_falls_back_to_p": 0,
+      "q_falls_back_to_t": 0,
+      "q_uses_gaze": 3,
+      "text_candidate_reasons": {}
+    },
+    "v1_pre_staged_static_text": {
+      "baseline_rejected": 2,
+      "gaze_candidate_reasons": {
+        "ADMITTED": 3,
+        "LATER_BLOCK_GAZE": 5
+      },
+      "planned_targets": 10,
+      "q_falls_back_to_p": 5,
+      "q_falls_back_to_t": 0,
+      "q_uses_gaze": 3,
+      "text_candidate_reasons": {}
+    },
+    "v2_no_gaze": {
+      "baseline_rejected": 0,
+      "gaze_candidate_reasons": {
+        "NOT_COLLECTED": 10
+      },
+      "planned_targets": 10,
+      "q_falls_back_to_p": 10,
+      "q_falls_back_to_t": 0,
+      "q_uses_gaze": 0,
+      "text_candidate_reasons": {
+        "ADMITTED": 19,
+        "FUTURE_BLOCK": 21
+      }
+    },
+    "v2_synthetic_gaze_fixture": {
+      "baseline_rejected": 0,
+      "gaze_candidate_reasons": {
+        "ADMITTED": 33,
+        "FUTURE_BLOCK": 29
+      },
+      "planned_targets": 10,
+      "q_falls_back_to_p": 1,
+      "q_falls_back_to_t": 0,
+      "q_uses_gaze": 9,
+      "text_candidate_reasons": {
+        "ADMITTED": 19,
+        "FUTURE_BLOCK": 21
+      }
+    }
+  },
+  "sequential_cli_spot_checks": {
+    "after_answer_acquisition": {
+      "audit_scope": "software_only_declared_lineage_and_routing",
+      "effective_arms": {
+        "P": "P",
+        "Q": "P",
+        "T": "T"
+      },
+      "exit_code": 0,
+      "gaze_reason": "NO_QUALIFIED_GAZE",
+      "gaze_reasons": [
+        "OUTSIDE_READING_WINDOW"
+      ],
+      "history_reasons": [
+        "ADMITTED"
+      ],
+      "provenance_verified_by_checker": false,
+      "text_reasons": [
+        "ADMITTED",
+        "ADMITTED",
+        "FUTURE_BLOCK",
+        "FUTURE_BLOCK"
+      ]
+    },
+    "boundary_sequence_equal": {
+      "audit_scope": "software_only_declared_lineage_and_routing",
+      "effective_arms": {
+        "P": "P",
+        "Q": "P",
+        "T": "T"
+      },
+      "exit_code": 0,
+      "gaze_reason": "NO_QUALIFIED_GAZE",
+      "gaze_reasons": [
+        "AFTER_BLOCK_CUTOFF"
+      ],
+      "history_reasons": [
+        "ADMITTED"
+      ],
+      "provenance_verified_by_checker": false,
+      "text_reasons": [
+        "ADMITTED",
+        "ADMITTED",
+        "FUTURE_BLOCK",
+        "FUTURE_BLOCK"
+      ]
+    },
+    "completed_schedule_for_same_second_question": {
+      "audit_scope": "software_only_declared_lineage_and_routing",
+      "effective_arms": {
+        "P": "P",
+        "Q": "Q",
+        "T": "T"
+      },
+      "exit_code": 0,
+      "gaze_reason": "ADMITTED",
+      "gaze_reasons": [
+        "ADMITTED",
+        "ADMITTED",
+        "ADMITTED",
+        "ADMITTED",
+        "FUTURE_BLOCK",
+        "FUTURE_BLOCK"
+      ],
+      "history_reasons": [
+        "ADMITTED"
+      ],
+      "provenance_verified_by_checker": false,
+      "text_reasons": [
+        "ADMITTED",
+        "ADMITTED",
+        "FUTURE_BLOCK",
+        "FUTURE_BLOCK"
+      ]
+    },
+    "different_reader": {
+      "audit_scope": "software_only_declared_lineage_and_routing",
+      "effective_arms": {
+        "P": "P",
+        "Q": "P",
+        "T": "T"
+      },
+      "exit_code": 0,
+      "gaze_reason": "NO_QUALIFIED_GAZE",
+      "gaze_reasons": [
+        "GAZE_BINDING_MISMATCH"
+      ],
+      "history_reasons": [
+        "ADMITTED"
+      ],
+      "provenance_verified_by_checker": false,
+      "text_reasons": [
+        "ADMITTED",
+        "ADMITTED",
+        "FUTURE_BLOCK",
+        "FUTURE_BLOCK"
+      ]
+    },
+    "future_candidates_leave_all_model_inputs_and_routes_unchanged": true,
+    "future_sources_with_backdated_timestamps": {
+      "audit_scope": "software_only_declared_lineage_and_routing",
+      "effective_arms": {
+        "P": "P",
+        "Q": "Q",
+        "T": "T"
+      },
+      "exit_code": 0,
+      "gaze_reason": "ADMITTED",
+      "gaze_reasons": [
+        "ADMITTED",
+        "ADMITTED",
+        "ADMITTED",
+        "ADMITTED",
+        "FUTURE_BLOCK",
+        "FUTURE_BLOCK"
+      ],
+      "history_reasons": [
+        "ADMITTED"
+      ],
+      "provenance_verified_by_checker": false,
+      "text_reasons": [
+        "ADMITTED",
+        "ADMITTED",
+        "FUTURE_BLOCK",
+        "FUTURE_BLOCK"
+      ]
+    },
+    "no_independent_schedule_pin": {
+      "error": "Rejected: trusted schedule digest must be a lowercase SHA-256 digest",
+      "exit_code": 2
+    },
+    "pre_reveal_prefix_for_same_second_question": {
+      "audit_scope": "software_only_declared_lineage_and_routing",
+      "effective_arms": {
+        "P": "P",
+        "Q": "Q",
+        "T": "T"
+      },
+      "exit_code": 0,
+      "gaze_reason": "ADMITTED",
+      "gaze_reasons": [
+        "ADMITTED",
+        "ADMITTED",
+        "ADMITTED",
+        "ADMITTED",
+        "FUTURE_BLOCK",
+        "FUTURE_BLOCK"
+      ],
+      "history_reasons": [
+        "ADMITTED"
+      ],
+      "provenance_verified_by_checker": false,
+      "text_reasons": [
+        "ADMITTED",
+        "ADMITTED",
+        "FUTURE_BLOCK",
+        "FUTURE_BLOCK"
+      ]
+    },
+    "same_example_future_removed": {
+      "audit_scope": "software_only_declared_lineage_and_routing",
+      "effective_arms": {
+        "P": "P",
+        "Q": "Q",
+        "T": "T"
+      },
+      "exit_code": 0,
+      "gaze_reason": "ADMITTED",
+      "gaze_reasons": [
+        "ADMITTED",
+        "ADMITTED",
+        "ADMITTED",
+        "ADMITTED"
+      ],
+      "history_reasons": [
+        "ADMITTED"
+      ],
+      "provenance_verified_by_checker": false,
+      "text_reasons": [
+        "ADMITTED",
+        "ADMITTED"
+      ]
+    },
+    "tampered_schedule": {
+      "error": "Rejected: schedule digest does not match trusted schedule",
+      "exit_code": 2
+    },
+    "unfrozen_current_block": {
+      "error": "Rejected: target requires completed reading and a block freeze",
+      "exit_code": 2
+    },
+    "unknown_capture_time": {
+      "audit_scope": "software_only_declared_lineage_and_routing",
+      "effective_arms": {
+        "P": "P",
+        "Q": "P",
+        "T": "T"
+      },
+      "exit_code": 0,
+      "gaze_reason": "NO_QUALIFIED_GAZE",
+      "gaze_reasons": [
+        "GAZE_TIMING_UNKNOWN"
+      ],
+      "history_reasons": [
+        "ADMITTED"
+      ],
+      "provenance_verified_by_checker": false,
+      "text_reasons": [
+        "ADMITTED",
+        "ADMITTED",
+        "FUTURE_BLOCK",
+        "FUTURE_BLOCK"
+      ]
+    },
+    "untampered_pre_reveal_projection_matches_completed": true,
+    "unverified_gaze": {
+      "audit_scope": "software_only_declared_lineage_and_routing",
+      "effective_arms": {
+        "P": "P",
+        "Q": "P",
+        "T": "T"
+      },
+      "exit_code": 0,
+      "gaze_reason": "NO_QUALIFIED_GAZE",
+      "gaze_reasons": [
+        "CLOCK_BINDING_UNKNOWN"
+      ],
+      "history_reasons": [
+        "ADMITTED"
+      ],
+      "provenance_verified_by_checker": false,
+      "text_reasons": [
+        "ADMITTED",
+        "ADMITTED",
+        "FUTURE_BLOCK",
+        "FUTURE_BLOCK"
+      ]
+    }
+  },
+  "synthetic_schedule_sha256": "33b09dd69cf16dbb6008f73616786c3632168f4bd249d67b46cfefb2dcffd161",
+  "v1_cases_matching_frozen_checker": 20,
+  "workspace_source_blobs": {
+    "core/learner_workspace.py": "33a7ad718d78d8ccd279ad21b9b02cebd164bac7",
+    "core/objective_profile_walkthrough.py": "5ab75a93db80fc4bc79c855a9679fd798299ba00",
+    "core/objective_profile_walkthrough_v1.json": "e0e34cd03f395433b84d9e4cc5bb36930281b8e5"
+  },
+  "workspace_source_commit": "e3e84861908af61a6772b119dd6757a34d8b16b6"
+}

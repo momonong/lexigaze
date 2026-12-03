@@ -1,0 +1,26 @@
+[test UTC start] 2026-12-02T20:15:35.9759819Z
+[fixture] CUDA windows 1/3, checkpoints reused 0
+[fixture] CUDA windows 1/3, checkpoints reused 1
+[fixture] CUDA windows 3/3, checkpoints reused 1
+[fixture] CUDA windows 1/3, checkpoints reused 1
+[fixture] CUDA windows 3/3, checkpoints reused 3
+test_checkpoint_restarts_after_partial_failure_then_reuses_all_blocks (__main__.AblationRecoveryTests.test_checkpoint_restarts_after_partial_failure_then_reuses_all_blocks) ... ok
+test_held_reader_or_text_targets_cannot_change_intersection_predictions (__main__.AblationRecoveryTests.test_held_reader_or_text_targets_cannot_change_intersection_predictions) ... ok
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 4, 'vocab_logits_chunk': 4, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 2, 'vocab_logits_chunk': 4, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 1, 'vocab_logits_chunk': 4, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 1, 'vocab_logits_chunk': 2, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 1, 'vocab_logits_chunk': 4, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 1, 'vocab_logits_chunk': 2, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 2, 'vocab_logits_chunk': 4, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 1, 'vocab_logits_chunk': 4, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 1, 'vocab_logits_chunk': 2, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 1, 'vocab_logits_chunk': 4, 'max_input_tokens': 4}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 1, 'vocab_logits_chunk': 2, 'max_input_tokens': 4}
+test_injected_oom_splits_windows_then_logits_and_preserves_order (__main__.AblationRecoveryTests.test_injected_oom_splits_windows_then_logits_and_preserves_order) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.461s
+
+OK
+[test UTC finish] 2026-12-02T20:15:44.3011898Z; exit=0

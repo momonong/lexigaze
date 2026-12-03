@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "utc_verified": "2026-12-02T20:23:37.692116+00:00",
+  "checkpoint_cells": 100,
+  "models_per_cell": 4,
+  "exact_same_sha256": {
+    "text_ablation_metrics.csv": "3b6b445d1da77c5eb136173966a41e49dc5aa54b5e6e91083f5ee8aeea3463ed",
+    "text_ablation_folds.csv": "666344e4d32577fca5ca076b39146eff40f7f04d588543f0dfcf48239ab3e0f6",
+    "onestop_oof.csv.gz": "52591c95b88af74a88ac41dabdf3042eb01f8e21b3d8d5859c9afbdb9524c083",
+    "geco_l2_oof.csv.gz": "8e9cca26e15f96a1b9368b86398c4d4d0d04149722e06b9a3263a65a4aaac682"
+  },
+  "sources": [
+    "{TEXT_RUN}",
+    "{TEXT_RUN}/checkpointed_evaluation",
+    "{TEXT_RUN}/checkpointed_evaluation_replay"
+  ],
+  "saved_run": {
+    "utc_started": "2026-12-02T20:21:53.859180+00:00",
+    "utc_completed": "2026-12-02T20:22:40.137657+00:00",
+    "wall_seconds": 46.27899409993552
+  },
+  "replayed_run": {
+    "utc_started": "2026-12-02T20:22:46.072110+00:00",
+    "utc_completed": "2026-12-02T20:23:22.411795+00:00",
+    "wall_seconds": 36.339309399947524
+  },
+  "cells_by_corpus_and_precision": {
+    "onestop": {
+      "bf16": {
+        "saved": 25,
+        "reused": 25,
+        "directory": "{TEXT_RUN}/checkpointed_evaluation/fold_checkpoints/onestop/bf16"
+      },
+      "fp32": {
+        "saved": 25,
+        "reused": 25,
+        "directory": "{TEXT_RUN}/checkpointed_evaluation/fold_checkpoints/onestop/fp32"
+      }
+    },
+    "geco_l2": {
+      "bf16": {
+        "saved": 25,
+        "reused": 25,
+        "directory": "{TEXT_RUN}/checkpointed_evaluation/fold_checkpoints/geco_l2/bf16"
+      },
+      "fp32": {
+        "saved": 25,
+        "reused": 25,
+        "directory": "{TEXT_RUN}/checkpointed_evaluation/fold_checkpoints/geco_l2/fp32"
+      }
+    }
+  }
+}
