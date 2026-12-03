@@ -1,0 +1,167 @@
+{
+  "mode": "full",
+  "cuda_start_utc": "2026-12-02T20:07:33.586+00:00",
+  "cuda_end_utc": "2026-12-02T20:07:40.966+00:00",
+  "platform": {
+    "device": "cuda:0",
+    "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+    "torch": "2.13.0+cu130",
+    "torch_cuda": "13.0",
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "precision": "CUDA BF16 autocast; FP32 parameters, logits and loss",
+    "deterministic_algorithms": true
+  },
+  "counts": {
+    "requested": 160422,
+    "eligible": 151480,
+    "supported": 151255,
+    "unsupported": 225,
+    "missing_reference": 8942,
+    "webcam_valid": 156877,
+    "supervised_has_webcam_and_is_representable": 149510
+  },
+  "config_sha256": "d6b3ed01e17d85ad825a19fe4f1fa7fca64c018651a978867a7a9583485841c7",
+  "command": [
+    "scripts/webeye_gpu_20261203.py",
+    "--payload",
+    "{WEBEYE_DATA}/webeye_correction_v1/20261009-001/payload",
+    "--config",
+    "scripts/webeye_gpu_20261203_config.json",
+    "--out",
+    "runs/full-01"
+  ],
+  "runs": [
+    {
+      "seed": 17,
+      "cuda_start_utc": "2026-12-02T20:07:35.580+00:00",
+      "cuda_end_utc": "2026-12-02T20:07:37.877+00:00",
+      "wall_seconds": 2.2965224001090974,
+      "peak_allocated_bytes": 82635264,
+      "peak_reserved_bytes": 104857600,
+      "checkpoint": "seed-17.pt",
+      "checkpoint_sha256": "869787a96781fce69627ee7b077001ef31978b07ceb28c934df7d6361db450c4",
+      "parameter_count": 11072,
+      "weight_delta_l1": 541.3109430074692,
+      "checkpoint_reload_logits_exact": true,
+      "optimizer_steps": 129,
+      "oom_retries": 0,
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 43,
+          "mean_minibatch_loss": 5.604568958282471,
+          "wall_seconds": 1.1353668000083417,
+          "microbatch": 128
+        },
+        {
+          "epoch": 2,
+          "updates": 43,
+          "mean_minibatch_loss": 4.7709875772165695,
+          "wall_seconds": 0.4906761000165716,
+          "microbatch": 128
+        },
+        {
+          "epoch": 3,
+          "updates": 43,
+          "mean_minibatch_loss": 3.89334877147231,
+          "wall_seconds": 0.4940911000594497,
+          "microbatch": 128
+        }
+      ],
+      "supervised_presentations": 448530,
+      "supervised_presentations_per_epoch": 149510,
+      "windows_per_epoch": 5471
+    },
+    {
+      "seed": 29,
+      "cuda_start_utc": "2026-12-02T20:07:37.890+00:00",
+      "cuda_end_utc": "2026-12-02T20:07:39.401+00:00",
+      "wall_seconds": 1.5106914000352845,
+      "peak_allocated_bytes": 82635264,
+      "peak_reserved_bytes": 104857600,
+      "checkpoint": "seed-29.pt",
+      "checkpoint_sha256": "d8f86840e27654c73fc74df40e51a32663838c409c408c06ca06174c884e3c63",
+      "parameter_count": 11072,
+      "weight_delta_l1": 547.8013709485531,
+      "checkpoint_reload_logits_exact": true,
+      "optimizer_steps": 129,
+      "oom_retries": 0,
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 43,
+          "mean_minibatch_loss": 5.579663077066111,
+          "wall_seconds": 0.4878592999884859,
+          "microbatch": 128
+        },
+        {
+          "epoch": 2,
+          "updates": 43,
+          "mean_minibatch_loss": 4.902989892072456,
+          "wall_seconds": 0.4884120998904109,
+          "microbatch": 128
+        },
+        {
+          "epoch": 3,
+          "updates": 43,
+          "mean_minibatch_loss": 3.9911442246547963,
+          "wall_seconds": 0.4846924999728799,
+          "microbatch": 128
+        }
+      ],
+      "supervised_presentations": 448530,
+      "supervised_presentations_per_epoch": 149510,
+      "windows_per_epoch": 5471
+    },
+    {
+      "seed": 43,
+      "cuda_start_utc": "2026-12-02T20:07:39.414+00:00",
+      "cuda_end_utc": "2026-12-02T20:07:40.955+00:00",
+      "wall_seconds": 1.5407955000409856,
+      "peak_allocated_bytes": 82635264,
+      "peak_reserved_bytes": 104857600,
+      "checkpoint": "seed-43.pt",
+      "checkpoint_sha256": "9b406d7d5488c02624ff6cb4598f232ecbd274a77d016f4df1c16c244e95ff08",
+      "parameter_count": 11072,
+      "weight_delta_l1": 540.9924491643906,
+      "checkpoint_reload_logits_exact": true,
+      "optimizer_steps": 129,
+      "oom_retries": 0,
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 43,
+          "mean_minibatch_loss": 5.572406436121741,
+          "wall_seconds": 0.5024601999903098,
+          "microbatch": 128
+        },
+        {
+          "epoch": 2,
+          "updates": 43,
+          "mean_minibatch_loss": 4.76068834371345,
+          "wall_seconds": 0.45186719996854663,
+          "microbatch": 128
+        },
+        {
+          "epoch": 3,
+          "updates": 43,
+          "mean_minibatch_loss": 3.9323979976565338,
+          "wall_seconds": 0.5397843000246212,
+          "microbatch": 128
+        }
+      ],
+      "supervised_presentations": 448530,
+      "supervised_presentations_per_epoch": 149510,
+      "windows_per_epoch": 5471
+    }
+  ],
+  "validation_read": false,
+  "test_read": false,
+  "model_implementation_sha256": "eef46153342f7587702f05272d1b9cdf875f77a654d7c21e4bf62580734e3408",
+  "training_input_sha256": {
+    "candidates.json": "a016e3230eab187b9b7b2d0e267e69cc5db65261a45c9b642db64efa813891ba",
+    "train/predictors.csv": "3223b98b9e07fcbcfa93747b5a730b1e1f1e94f0d930182b7c8d00629e662c6e",
+    "train/reference.csv": "6ef61856702ace9e1c78f662c91be4f63b28b03ce44be8a030227ab83c73c8bf"
+  }
+}

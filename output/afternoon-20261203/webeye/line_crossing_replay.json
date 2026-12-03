@@ -1,0 +1,63 @@
+{
+  "schema": "webeye-line-crossing-replay-v1",
+  "seed": 17,
+  "epoch": 3,
+  "sha256": {
+    "archived_evaluation": "1ed7d0d10702425a60299e34c3c267d7a74fc377320742caddbc3404b1ed2f7d",
+    "archived_cuda_recheck": "ed4edf778721c7946daf25646d160ebdd2e564b2a0c222a4bd421db51ffa2f45",
+    "analysis_script": "c5d1855c1e2d28e27b8a0e0cfcdc22af46fb98ae45334630dcb01a35fe68b994",
+    "training_receipt": "4af58b625253ba98c6cbb5223e4ac0471ca501ceb81c520f34f3f755284ae2d2",
+    "training_config": "d6b3ed01e17d85ad825a19fe4f1fa7fca64c018651a978867a7a9583485841c7",
+    "evaluation_config": "523f58c732d52ae537e64d71403e68d9b0421e259d696e23a8d333f0f41fff02",
+    "encoder": "eef46153342f7587702f05272d1b9cdf875f77a654d7c21e4bf62580734e3408",
+    "evaluator": "661a227d4e99bb4084a6b11cdd1a955d532b1619d0731edc6396c449a9eacd75",
+    "seed_17_checkpoint": "869787a96781fce69627ee7b077001ef31978b07ceb28c934df7d6361db450c4",
+    "candidates.json": "a016e3230eab187b9b7b2d0e267e69cc5db65261a45c9b642db64efa813891ba",
+    "validation/predictors.csv": "724ced457d1fe8efc4589a696a96ef17ebb60a3f9f59033ec8897dfddd08dc31",
+    "validation/reference.csv": "b93377d7e50097093117db9699fdb781d98e389fe6a5da84a96e847dff36ac82",
+    "public_lexical_features": "c6a1b0521266796bd6f9d90fd04e7d96695320cfdcb7b276c84e066077961e75"
+  },
+  "role": "validation only",
+  "train_rows_read": false,
+  "test_read": false,
+  "individual_identifiers_or_row_data_exported": false,
+  "canonical_primary_metrics_exact": true,
+  "archived_cuda_primary_metrics_exact": true,
+  "replayed_primary_sections": [
+    "pooled",
+    "per_reader",
+    "macro_reader_accuracy",
+    "error_type",
+    "line_confusion",
+    "event_confusion",
+    "webcam_geometry_diagnostic",
+    "transition_detection"
+  ],
+  "matrix_cross_line_sum_checked": true,
+  "edge_and_proxy_denominators_checked": true,
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "pytorch": "2.13.0+cu130",
+  "cuda_runtime": "13.0",
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "platform": "Windows",
+  "inference": {
+    "cuda_start_utc": "2026-12-03T06:42:12.878+00:00",
+    "cuda_end_utc": "2026-12-03T06:42:13.295+00:00",
+    "wall_seconds": 0.41696820000652224,
+    "oom_retries": 0,
+    "final_microbatch": 128,
+    "peak_allocated_bytes": 40184320,
+    "peak_reserved_bytes": 62914560
+  },
+  "inference_precision": "CUDA BF16 autocast with frozen FP32 weights; original CPU alias decoder",
+  "matplotlib": "3.11.1",
+  "started_utc": "2026-12-03T06:42:10.119+00:00",
+  "finished_utc": "2026-12-03T06:42:15.854+00:00",
+  "wall_seconds": 5.7352073000511155,
+  "figure_dpi": 320,
+  "output_sha256": {
+    "webeye_line_crossing_error_dist.png": "f0a6f0abbbaa1da75f8ebcadb539165d2bfd5e15a5399efb69245c8b27bfecd0",
+    "line_crossing_summary.json": "fe8b0039bdad6b4d0954d9782b52d918e0c46facffbcf086db0522860ac45e8d"
+  }
+}

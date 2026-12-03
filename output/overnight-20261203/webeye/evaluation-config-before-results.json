@@ -1,0 +1,17 @@
+{
+  "schema": "webeye-gpu-20261203-evaluation-v1",
+  "primary_seed": 17,
+  "seed_selection": "first frozen seed by order 17, 29, 43; no validation selection",
+  "median_duration_bounds_ms": [25, 1500],
+  "scale_bounds": [0.2, 1.5],
+  "slope_bounds_log_median_per_zipf": [-0.5, 0.5],
+  "zipf_center": 5.0,
+  "duration_timestamp_rounding_ms": 0.1,
+  "duration_prior_mass_at_weight_one": 1.0,
+  "hmm_transition_uniform_floor": 0.02,
+  "event_observation_horizon_ms": 250,
+  "inference_microbatch": 128,
+  "source_boundary": "read only the frozen payload train and validation plus the duration audit public occurrence table",
+  "prediction": "strict position plus NFC-trimmed literal, maximum alias-marginal probability, invalid input or unknown yields abstain",
+  "main_denominator": "all eligible validation references, including unsupported labels and all abstentions"
+}

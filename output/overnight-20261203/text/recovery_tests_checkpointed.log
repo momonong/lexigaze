@@ -1,0 +1,27 @@
+[test UTC start] 2026-12-02T20:22:39.6843934Z
+[fixture] CUDA windows 1/3, checkpoints reused 0
+[fixture] CUDA windows 1/3, checkpoints reused 1
+[fixture] CUDA windows 3/3, checkpoints reused 1
+[fixture] CUDA windows 1/3, checkpoints reused 1
+[fixture] CUDA windows 3/3, checkpoints reused 3
+test_checkpoint_restarts_after_partial_failure_then_reuses_all_blocks (__main__.AblationRecoveryTests.test_checkpoint_restarts_after_partial_failure_then_reuses_all_blocks) ... ok
+test_held_reader_or_text_targets_cannot_change_intersection_predictions (__main__.AblationRecoveryTests.test_held_reader_or_text_targets_cannot_change_intersection_predictions) ... ok
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 4, 'vocab_logits_chunk': 4, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 2, 'vocab_logits_chunk': 4, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 1, 'vocab_logits_chunk': 4, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 1, 'vocab_logits_chunk': 2, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 1, 'vocab_logits_chunk': 4, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 1, 'vocab_logits_chunk': 2, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 2, 'vocab_logits_chunk': 4, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 1, 'vocab_logits_chunk': 4, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 1, 'vocab_logits_chunk': 2, 'max_input_tokens': 9}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 1, 'vocab_logits_chunk': 4, 'max_input_tokens': 4}
+[CUDA OOM] reducing window batch or vocab chunk: {'batch_size': 1, 'vocab_logits_chunk': 2, 'max_input_tokens': 4}
+test_injected_oom_splits_windows_then_logits_and_preserves_order (__main__.AblationRecoveryTests.test_injected_oom_splits_windows_then_logits_and_preserves_order) ... ok
+test_ridge_checkpoint_rejects_a_changed_identity_or_parameter (__main__.AblationRecoveryTests.test_ridge_checkpoint_rejects_a_changed_identity_or_parameter) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.327s
+
+OK
+[test UTC finish] 2026-12-02T20:22:46.8678616Z; exit=0

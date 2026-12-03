@@ -1,0 +1,72 @@
+{
+  "mode": "synthetic protocol smoke on first four real training windows",
+  "cuda_start_utc": "2026-12-02T20:07:17.470+00:00",
+  "cuda_end_utc": "2026-12-02T20:07:21.034+00:00",
+  "platform": {
+    "device": "cuda:0",
+    "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+    "torch": "2.13.0+cu130",
+    "torch_cuda": "13.0",
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "precision": "CUDA BF16 autocast; FP32 parameters, logits and loss",
+    "deterministic_algorithms": true
+  },
+  "counts": {
+    "requested": 160422,
+    "eligible": 151480,
+    "supported": 151255,
+    "unsupported": 225,
+    "missing_reference": 8942,
+    "webcam_valid": 156877,
+    "supervised_has_webcam_and_is_representable": 149510
+  },
+  "config_sha256": "d6b3ed01e17d85ad825a19fe4f1fa7fca64c018651a978867a7a9583485841c7",
+  "command": [
+    "scripts/webeye_gpu_20261203.py",
+    "--payload",
+    "{WEBEYE_DATA}/webeye_correction_v1/20261009-001/payload",
+    "--config",
+    "scripts/webeye_gpu_20261203_config.json",
+    "--out",
+    "runs/smoke-01",
+    "--smoke"
+  ],
+  "runs": [
+    {
+      "seed": 17,
+      "cuda_start_utc": "2026-12-02T20:07:19.900+00:00",
+      "cuda_end_utc": "2026-12-02T20:07:21.032+00:00",
+      "wall_seconds": 1.1301504001021385,
+      "peak_allocated_bytes": 67568640,
+      "peak_reserved_bytes": 69206016,
+      "checkpoint": "seed-17.pt",
+      "checkpoint_sha256": "9183ec505e3a98975847fff7c158b5f15cd12bec5f2f7221513c034143f4b83b",
+      "parameter_count": 11072,
+      "weight_delta_l1": 11.05911884456873,
+      "checkpoint_reload_logits_exact": true,
+      "optimizer_steps": 1,
+      "oom_retries": 0,
+      "epochs": [
+        {
+          "epoch": 1,
+          "updates": 1,
+          "mean_minibatch_loss": 3.948662281036377,
+          "wall_seconds": 0.9153798000188544,
+          "microbatch": 4
+        }
+      ],
+      "supervised_presentations": 118,
+      "supervised_presentations_per_epoch": 118,
+      "windows_per_epoch": 4
+    }
+  ],
+  "validation_read": false,
+  "test_read": false,
+  "model_implementation_sha256": "eef46153342f7587702f05272d1b9cdf875f77a654d7c21e4bf62580734e3408",
+  "training_input_sha256": {
+    "candidates.json": "a016e3230eab187b9b7b2d0e267e69cc5db65261a45c9b642db64efa813891ba",
+    "train/predictors.csv": "3223b98b9e07fcbcfa93747b5a730b1e1f1e94f0d930182b7c8d00629e662c6e",
+    "train/reference.csv": "6ef61856702ace9e1c78f662c91be4f63b28b03ce44be8a030227ab83c73c8bf"
+  }
+}

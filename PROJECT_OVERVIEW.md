@@ -1,7 +1,9 @@
 # 📖 LexiGaze: Complete & Comprehensive System Documentation
 
-> **Latest Version Specification & Technical Architecture Reference**  
+> **System architecture reference**
 > *Platform for Multimodal Eye-Gaze Tracking, Psycholinguistic Cognitive Load Modeling, and Spatio-Temporal Sequence Fusion.*
+
+各研究階段的數字與分母集中在[實驗成果與分析總覽](REPORT.md)。2026-12-03 下午的跨行分析與 T／P／Q 逐區段證據視窗見[開發摘要及驗證](AFTERNOON_SUMMARY.md)。同日的校正、文字消融與題庫修訂見[本機 GPU 實驗](OVERNIGHT_EXPERIMENT_REPORT_20261203.md)。閱讀工作區的鎖答、自評及可攜紀錄另見[產品流程與驗收](docs/CHI/2026-09-07-reading-learner-profile-core-v1.md)。
 
 ---
 
@@ -53,16 +55,16 @@
 ### Key Problem Addressed
 Traditional high-fidelity eye-tracking in reading research relies on expensive hardware (e.g., EyeLink, Tobii). Off-the-shelf webcams provide an accessible alternative, but suffer from significant spatial limitations:
 - **Low sampling rate & resolution** (e.g., 30 fps @ 640x480)
-- **User posture shifts & lighting drift** resulting in $+45\text{px}$ vertical line drift and $30\text{--}40\text{px}$ horizontal jitter.
-- Standard spatial nearest-neighbor mapping (`raw_gaze`) yields **18.59% word-mapping accuracy**, rendering raw webcam tracking insufficient for fine-grained linguistic analysis.
+- **Posture and lighting changes** can shift gaze estimates. The GECO experiments introduced controlled offsets and jitter to measure decoder sensitivity.
+- A nearest-word decoder supplies a geometry-only baseline under the same evaluation conditions.
 
 ### The LexiGaze Solution
-LexiGaze resolves this bottleneck through **Multimodal Cognitive Alignment**:
+The prototype brings these components together for comparison.
 1. **Physical Eye Tracking**: Real-time neural gaze prediction via MediaPipe 3D face landmarker and a UniGaze-B16 Vision Transformer (ViT), calibrated using a 9-point grid and polynomial regression adaptors.
 2. **Psycholinguistic Prior Modeling**: Local LLMs (GPT-2 for English, BERT for Chinese) calculate word surprisal, contextual entropy, Zipf frequency, Age-of-Acquisition (AoA), and syntactic dependency load.
-3. **STOCK-T Sequence Decoding**: Fuses eye gaze and NLP models via an Auto-Calibrating Expectation-Maximization (EM) Viterbi decoder bound by a Psycholinguistic Oculomotor Model (POM), boosting word-mapping accuracy from **18.59% to 78.21%** under severe noise.
+3. **STOCK-T Sequence Decoding**: Fuses eye gaze and NLP models via an Auto-Calibrating Expectation-Maximization (EM) Viterbi decoder bound by a Psycholinguistic Oculomotor Model (POM). Its measured performance depends on the reference and drift condition.
 4. **Multimodal Data Fusion**: Combines gaze attention features (dwell time, fixation counts) with NLP surprisal using 6 distinct mathematical formulations to output a unified **Reading Difficulty Score (RDS)**.
-5. **Cognitive Inspector**: Diagnoses reader proficiency, Words-Per-Minute (WPM), regression trends, English capability, and cognitive fatigue, outputting automated diagnostic Markdown reports.
+5. **Cognitive Inspector**: Summarizes session observations and generates Markdown reports. The legacy score labels have no established independent validity as measures of proficiency or fatigue.
 
 ---
 
@@ -194,12 +196,12 @@ flowchart TD
     Window --> EStep["E-Step: Compute State Responsibilities γ_t(i)"]
     EStep --> MStep["M-Step: Update Spatial Drift Offsets (Δx, Δy)"]
     MStep --> Adjust["Correct Coordinates: o_t' = (x_t - Δx, y_t - Δy)"]
-    
+
     Adjust --> Emission["Compute 2D Gaussian Emission P(o_t' | s_k)"]
     WordMass["Cognitive Mass CM(w_i) = α S_n + (1-α)(1-Z_n)"] --> POM["POM Gravitational Attraction Field"]
     POM --> TransMat["Warp Transition Matrix P_POM(s_t = j | s_{t-1} = i)"]
     Constraints["OSTMC & PAOAT Layout Constraints"] --> TransMat
-    
+
     Emission & TransMat --> Viterbi["Viterbi Dynamic Programming Solver"]
     Viterbi --> SnappedWords["Optimal Word Sequence S* = (s_1, s_2, ..., s_T)"]
 ```
@@ -218,23 +220,24 @@ Fuses physical gaze parameters with cognitive load features to generate the **Re
 flowchart LR
     GazeTime["Physical Gaze Dwell Time g_d & Fixation Count g_f"] --> FusionEngine{"Multimodal Fusion Engine"}
     CogLoad["Cognitive Surprisal & Load Score L"] --> FusionEngine
-    
+
     FusionEngine -->|Linear Sum| Linear["RDS_lin = 0.35 g_d + 0.25 g_f + 0.40 L"]
     FusionEngine -->|Multiplicative| Multi["RDS_mul = L · (w_d g_d + w_f g_f)"]
     FusionEngine -->|Attention Gate| Gated["RDS_gat = L (if g_d >= θ) else α L"]
     FusionEngine -->|Sigmoid Activation| Sigmoid["RDS_sig = Sigmoid(k(RDS_lin - x_0))"]
     FusionEngine -->|Bayesian Posterior| Bayes["RDS_bay = (L · g_d) / (L · g_d + (1-L)(1-g_d))"]
     FusionEngine -->|Reciprocal Rank| RRF["RDS_rrf = Norm( 1/(Rank(g_d)+k) + 1/(Rank(L)+k) )"]
-    
+
     Linear & Multi & Gated & Sigmoid & Bayes & RRF --> DifficultyHeatmap["Unified Reading Difficulty Score (RDS) Heatmap Overlay"]
 ```
 
 ---
 
 ### 2.6 Cognitive Inspector & Diagnostic Analyzer (`core/cognitive_inspector/`)
-Aggregates fixations and computes reader performance profiles:
+The legacy Inspector computes descriptive session fields and heuristic scores.
+
 - **Fixation Grouper**: Converts raw gaze hits into discrete fixation events based on temporal thresholding ($\Delta t < 350\text{ms}$).
-- **Profile Metrics**: Calculates WPM, Regression Rate, Reread Count, Reading Ability Score, L2 English Proficiency Score, Attention Index, and Fatigue Level.
+- **Profile metrics** include elapsed/dwell-based rate estimates, regressions and rereads. The software also emits heuristic fields labeled reading ability, proficiency, attention and fatigue. Independent measurement validity for those labels remains open.
 - **LLM Report Generator** (`report_generator.py`): Formats diagnostic prompt templates and queries Google AI Studio API (`gemma-4-26b-a4b-it`) to construct structured markdown reports.
 
 ---
@@ -332,6 +335,8 @@ Let $g_d$ be normalized gaze dwell time, $g_f$ be normalized fixation count, and
 
 ### 3.6 Diagnostic Profiling Formulation
 
+The legacy Inspector computes the following heuristic fields. Validation of trait labels is still open. The separate learner workspace records observed responses, timestamps and self-reports.
+
 1. **Words Per Minute (WPM)**:
    $$\text{WPM} = \min\left( 600.0, \, \frac{N_{\text{unique\_words}}}{\frac{T_{\text{dwell\_ms}}}{60000}} \right)$$
 
@@ -346,8 +351,8 @@ Let $g_d$ be normalized gaze dwell time, $g_f$ be normalized fixation count, and
 
 5. **Fatigue Ratio**:
    $$\text{Ratio}_{\text{fatigue}} = \frac{\overline{\text{Dwell}}_{\text{second\_half}}}{\overline{\text{Dwell}}_{\text{first\_half}}}$$
-   - Ratio $> 1.20$: High fatigue (attentional decay, prolonged fixations).
-   - Ratio $\le 1.05$: Stable mental state.
+   - Ratio $> 1.20$: Legacy high-ratio label.
+   - Ratio $\le 1.05$: Legacy low-ratio label.
 
 ---
 
@@ -392,10 +397,10 @@ sequenceDiagram
 flowchart LR
     GazeLog["Raw Gaze Log (x, y, t)"] --> EM["Dynamic Sliding EM Window"]
     EM --> CorrectedGaze["Offset-Corrected Gaze"]
-    
+
     Doc["Uploaded Document"] --> HuggingFace["HuggingFace GPT-2 / BERT"]
     HuggingFace --> Surprisal["Surprisal & Context Entropy"]
-    
+
     CorrectedGaze & Surprisal --> ViterbiPOM["Viterbi POM Sequencer"]
     ViterbiPOM --> SnappedWords["Snapped Word Indices"]
     SnappedWords & Surprisal --> RDSMatrix["RDS Difficulty Matrix"]
@@ -550,86 +555,37 @@ Stored in `data/<session_id>.json`:
 ---
 
 ### 5.4 Fused Reading Difficulty Dataset Schema (`fused_rds_dataset.csv`)
-Generated under `output/fused_rds_dataset.csv`:
 
-| Column Name | Type | Description |
-| :--- | :--- | :--- |
-| `word_id` | String | Unique word identifier (`page-line-word`) |
-| `word` | String | Literal word string |
-| `true_x`, `true_y` | Float | Pixel center coordinates |
-| `true_trt` | Float | Human Total Reading Time ground truth (ms) |
-| `surprisal` | Float | LLM word surprisal score (bits) |
-| `attention` | Float | Transformer self-attention weight |
-| `cognitive_mass` | Float | Composite cognitive mass ($CM$) |
-| `rds_linear` | Float | Linear normalized RDS $[0, 1]$ |
-| `rds_multiplicative` | Float | Multiplicative interaction RDS $[0, 1]$ |
-| `rds_gated` | Float | Attention-gated RDS $[0, 1]$ |
-| `rds_sigmoid` | Float | Sigmoid thresholded RDS $[0, 1]$ |
-| `rds_bayesian` | Float | Bayesian posterior RDS $[0, 1]$ |
-| `rds_rrf` | Float | Reciprocal rank fusion RDS $[0, 1]$ |
+The retained CSV contains 156 word positions. Use the exact column names below when joining or recomputing the results. [Fused word-level data](output/fused_rds_dataset.csv)
+
+| Columns | Contents |
+|---|---|
+| `WORD_ID`, `WORD`, `true_x`, `true_y` | Word identity, surface form and layout coordinates |
+| `WORD_TOTAL_READING_TIME` | Corpus total reading time in milliseconds |
+| `surprisal_score`, `attention_score`, `cognitive_mass` | Text features used by the experiment |
+| `RDS_*` | Eleven fusion method outputs, including linear, RRF, spillover and parafoveal variants |
 
 ---
 
 ## 6. Empirical Benchmarks & Experimental Results
 
+本節保留架構對應的實驗入口。OZ、WebEye、跨資料集校正、文字模型與客觀作答的完整比較見[實驗成果與分析總覽](REPORT.md)。
+
 ### 6.1 GECO Benchmark System Performance Evaluation
-Evaluated on the **Ghent Eye-Tracking Corpus (GECO)** under simulated extreme webcam drift ($+45\text{px}$ vertical offset, $\sigma_x=40\text{px}, \sigma_y=30\text{px}$ gaussian jitter) across 157 words:
 
-```
-                               GAZE WORD-MAPPING ACCURACY (%)
-Raw Gaze Baseline ─── 18.59%
-Viterbi Base      ─────────────── 48.72%
-Viterbi + EM      ───────────────────────────────── 73.72%
-STOCK-T v3 (POM)  ────────────────────────────────────── 78.21%
-                  └──────┬───────┴───────┬───────┴───────┬───────┘
-                         20%             40%             60%             80%
-```
-
----
+GECO 的漂移測試以既有語料注入已知擾動。37 個語言組別與讀者配對的彙總表依條件列出同行恢復率。早期的逐詞準確率與同行恢復率具有不同的判對條件。[壓力測試結果與指標定義](docs/research/historical-source-locations.md#source-1d6cf39fba)
 
 ### 6.2 Comparative Accuracy Breakdown under Extreme Drift
-Data extracted from `output/demo_system_comparison.csv`:
 
-| Pipeline Configuration | Gaze Decoder | Cognitive Pipeline | Fusion Method | Gaze Accuracy (%) | RDS Correlation ($\rho$) | Latency (ms) | Academic Significance |
-| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| **1. Raw Baseline** | Nearest Box (`nearest_box`) | None (`none`) | Linear | **18.59%** | 0.0636 | **1.55 ms** | Vulnerable to vertical drift (+45px). |
-| **2. Viterbi Base** | Standard HMM (`viterbi_base`) | None (`none`) | Linear | **48.72%** | 0.0910 | 140.07 ms | Saccade priors filter high-frequency noise. |
-| **3. Viterbi + EM** | Auto-Calibrating (`viterbi_em`) | None (`none`) | Linear | **73.72%** | 0.2050 | 210.74 ms | Dynamic EM window offsets +45px drift. |
-| **4. STOCK-T v1** | POM Gravitational Field | Surprisal (`surprisal`) | Linear | **75.00%** | 0.2110 | 208.50 ms | Incorporates cognitive mass attraction. |
-| **5. STOCK-T v2** | POM + EM | Surprisal (`surprisal`) | Multiplicative | **78.21%** | 0.2185 | 211.20 ms | Multiplicative fusion filters skipped words. |
-| **6. STOCK-T v3** | POM + EM (Optimal) | Surprisal (`surprisal`) | Bayesian | **78.21%** | **0.2258** | 209.78 ms | Peak accuracy & difficulty correlation. |
-
----
+單試次 demo 的七組配置同時記錄解碼、融合與延遲。配置更動可能牽涉多個元件，應依列引用與比較。[七組配置原表](output/demo_system_comparison.csv)
 
 ### 6.3 Multimodal Fusion Evaluation on Human Reading Time (TRT)
-Evaluated against human Total Reading Time (TRT) ground truth (`output/fusion_evaluation_summary.csv`):
 
-| Fusion Method | Pearson $r$ | Pearson $p$-value | Spearman $\rho$ | Spearman $p$-value | Strategic Recommendation |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **Linear** | **0.8880** | $7.91 \times 10^{-54}$ | **0.8816** | $4.40 \times 10^{-52}$ | Highest ground truth correlation on clean data. |
-| **Sigmoid** | 0.8490 | $1.65 \times 10^{-44}$ | **0.8816** | $4.40 \times 10^{-52}$ | Effective for binary difficulty classification. |
-| **Multiplicative** | 0.6812 | $1.30 \times 10^{-22}$ | 0.8007 | $4.28 \times 10^{-36}$ | Best noise robustness for webcam tracking. |
-| **Bayesian** | 0.7556 | $4.34 \times 10^{-30}$ | 0.7993 | $6.95 \times 10^{-36}$ | Optimal probabilistic interpretation. |
-| **Reciprocal Rank (RRF)** | 0.7742 | $2.13 \times 10^{-32}$ | 0.7819 | $2.05 \times 10^{-33}$ | Parameter-free ensemble baseline. |
-| **Attention-Gated** | 0.5742 | $4.63 \times 10^{-15}$ | 0.7507 | $1.59 \times 10^{-29}$ | Strict fixation thresholding. |
-
----
+在 156 個詞位置上，RRF 的 Spearman ρ 為 0.6569，Sigmoid 的 Pearson r 為 0.7503。程式從 TRT 產生加噪眼動特徵再與同一 TRT 比較，因此只能說明這組模擬輸入下的相關性。[十一種方法的相關表](output/fusion_evaluation_summary.csv)、[實驗程式](scripts/experiment_fusion.py)
 
 ### 6.4 Identification and Qualitative Analysis of High-Cognitive-Load Words
-Top 10 cognitive bottleneck words identified by the optimal fusion model (`output/fusion_experiment_report.md`):
 
-| Rank | Word ID | Word | Human TRT (ms) | BERT Surprisal (bits) | Linear RDS | Primary Cognitive Driver |
-| :---: | :---: | :--- | :---: | :---: | :---: | :--- |
-| 1 | 3-5-83 | **arresting** | 741 | **25.15** | **1.0000** | Contextual polysemy & low probability. |
-| 2 | 4-5-59 | **expressed** | 989 | 11.86 | **0.9342** | Syntactic dependency load. |
-| 3 | 3-5-12 | **surprised** | 912 | 12.60 | **0.8840** | High fixation dwell & re-read count. |
-| 4 | 4-5-52 | **fought** | 723 | 17.59 | **0.8411** | High surprisal in narrative context. |
-| 5 | 4-5-32 | **unfeignedly** | **1051** | 5.00 | **0.8358** | Orthographic length & vocabulary rarity. |
-| 6 | 4-5-46 | **mere** | 626 | 19.54 | **0.8075** | Contextual unpredictability. |
-| 7 | 3-5-91 | **Inglethorp.** | 820 | 5.00 | **0.6599** | Proper noun & punctuation boundary pause. |
-| 8 | 4-5-27 | **admiration** | 668 | 10.84 | **0.6587** | Multi-syllabic lexical processing. |
-| 9 | 4-5-11 | **stepmother** | 586 | 11.85 | **0.6157** | Compound noun decoding. |
-| 10 | 3-5-50 | **them...names** | 750 | 5.00 | **0.6059** | Non-standard punctuation ellipsis. |
+RRF 在這份輸出把 *unfeignedly* 排第一，該詞 TRT 為 1,051 ms。這是單試次的排序示例。該讀者是否理解該詞、是否希望複習，須由獨立作答與自評取得。[逐詞資料](output/fused_rds_dataset.csv)
 
 ---
 
@@ -818,5 +774,6 @@ MODEL_NAME="gemma-4-26b-a4b-it"
    - **Solution**: Ensure HTTPS / `localhost` camera permissions are granted. Close background video call applications.
 
 ---
-*Document Version: 2.2.0 (Latest Release)*  
+*System architecture reference, version 2.2.0. Research evidence updated 2026-12-03.*
+
 *LexiGaze Research & Development Group*

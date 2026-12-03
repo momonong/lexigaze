@@ -1,0 +1,124 @@
+{
+  "schema_version": "lexigaze-overnight-item-review-public-v1",
+  "date": "2026-12-03",
+  "phase": "phase_1",
+  "evidence_class": "ai_authored_desk_review_and_software_checks",
+  "status": "human_review_pending",
+  "human_review": {
+    "content_review": "not_started",
+    "no_context_review": "not_started",
+    "response_process_review": "not_started",
+    "completed_reviews": 0,
+    "decisions": [],
+    "instrument_approval": null
+  },
+  "sources": {
+    "portable_workspace_checkout_commit": "e3e84861908af61a6772b119dd6757a34d8b16b6",
+    "phase_integration_base_commit": "de48e1ea5455a1f75436231f948ac1c1e75e47e2",
+    "portable_workspace_present_in_integration_base": false,
+    "portable_workspace_source_git_blobs": {
+      "core/learner_workspace.py": "33a7ad718d78d8ccd279ad21b9b02cebd164bac7",
+      "core/objective_profile_walkthrough.py": "5ab75a93db80fc4bc79c855a9679fd798299ba00",
+      "core/objective_profile_walkthrough_v1.json": "e0e34cd03f395433b84d9e4cc5bb36930281b8e5"
+    },
+    "frozen_materials_raw_sha256": {
+      "item-audit.md": "34909b6cd76f97db0dc68331b5daaabed90bc4447e121db7e3d48ced8334d2d4",
+      "item-review-materials.md": "e5e5f8d5c82076c516d65eaba294425a1f97798c78957d351bd9c0ef5cd8a5c0",
+      "prediction-design.md": "4608c520bac9928cb12f7e4f3bac3abcf9fee6423803b5449cc5e4f8f838d94d"
+    }
+  },
+  "measurement_contract": {
+    "role": "post_word_probe_passage_outcome",
+    "primary_contextual_meaning_separate": true,
+    "within_session_transfer_separate": true,
+    "retain_prior_probe_exposure": true,
+    "idk": "有效鎖答並另計，正確性記為錯誤，信心不適用。",
+    "missing": "分開保留未出題、缺答及中止，維持 planned 分母，不填為錯誤。",
+    "source_order": [
+      "客觀選項鎖定",
+      "信心（IDK 不適用）",
+      "自選複習",
+      "全套完成後才顯示回饋"
+    ],
+    "scoring_unit": "reader × passage × encounter"
+  },
+  "items": [
+    {
+      "candidate_form_id": "p1-comprehension-ai-dec03-a",
+      "status": "ai_candidate_pending_blind_review",
+      "issue_class": "possible_alternative_interpretation"
+    },
+    {
+      "candidate_form_id": "p2-comprehension-ai-dec03-a",
+      "status": "ai_candidate_pending_blind_review",
+      "issue_class": "guessable_without_passage"
+    }
+  ],
+  "blind_review": {
+    "status": "pending",
+    "reviewer_materials": "分派有語境或無語境的盲審材料，鎖定獨立回應後進行裁決。",
+    "assignment": "同一審查者對同一家族只讀一種語境條件及一個版本。若需與原題比較，分派互不重疊的審查員；每次依實質四選項洗牌並記錄 map，IDK 永遠在最後。若需審查先答字義題的影響，預先區分無前序曝光和依目前次序的驗證情境，記錄實際曝光。",
+    "lock_sequence": [
+      "獨立選答案或 IDK，鎖存實際顯示序與選項",
+      "先開放說明：你是怎麼決定的，哪段文字或哪個線索影響了你的判斷",
+      "收集其他可辯護答案、措辭負荷、題材熟悉度與是否依賴字面配對／常識／前序選項",
+      "揭露設計 key，由裁決者比對各項證據，保留分歧與版本"
+    ],
+    "minimum_record_fields": [
+      "reviewer_code",
+      "condition",
+      "candidate_form_id",
+      "option_order",
+      "locked_choice_or_idk",
+      "quoted_evidence_if_available",
+      "free_reasoning",
+      "defensible_alternative",
+      "prior_probe_exposure",
+      "domain_familiarity",
+      "adjudication"
+    ],
+    "acceptance": {
+      "content": "內容審查者須在無 key 下指向同一唯一可辯護選項、給出文本證據，並能具體排除各競爭解讀。歧義未決、需假設文外資訊或未能解釋選項時標 revise 或 unresolved。",
+      "no_context": "以選擇加自由理由人工比較。若 key 在不讀文章時可從題幹同義重述、語法、選項強弱或典型情境反覆辨識，即標 revise。少數盲審記錄僅供顯示可解釋的捷徑，不估猜答率。",
+      "response_process": "以中性回溯核對讀者是否引用題目想測的文本推論或對照，而非一般知識、前序詞題曝光或猜測。人審未完成前維持候選；保留 approve_for_next_review、revise、unresolved 與證據，留待 owner 裁決。"
+    }
+  },
+  "prediction_admission": {
+    "implementation": "scripts/verify_prediction_schema.py",
+    "focused_tests": "scripts/test_verify_prediction_schema.py",
+    "manifest_schema_version": "lexigaze-tpq-admission-draft-v1",
+    "status": "offline_software_verifier",
+    "global_cutoff": "第一個閱讀區段結束時、整次第一題出現前的 server 時戳，後續 block 不重設 cutoff。同時刻須由可信全域事件序判定資料已於 snapshot 前可用；snapshot 亦須早於首題釋出。",
+    "T": "只投影已封存的 context 和文字內 target 起迄位置。Hash 綁定文字，offset 以 Python Unicode code point 為單位。題幹、選項、key、correct role、解釋、label 與成績不准入。",
+    "P": "T 加授權且預先可用的同一讀者早期客觀作答。每列只表示一個鎖答，支持集按 independent_anchor/prior_objective_history 分別彙整。拒同次、過 cutoff、未知來源、身分連錯及共享 item、form、article、sense 或 context 的支持列。無合格支持列逐列使用同一 T。",
+    "Q": "P 加同 encounter 的首段閱讀視窗內且可在 cutoff 前取得的眼動。須對上 session、item、block、context、target、layout，並聲明已驗證的時鐘及位置綁定，通過指定版本且用獨立 sensing error 驗證的品質門。缺少、未知、晚到、錯位或失格時使用同一 P_eff，保留原因。尚無註冊 Q cold-start 分支。",
+    "source_qualification": "Manifest 只驗證明示欄位、值、時間、身分配對與路徑。授權、內容群、事件序、snapshot 封存、感測品質獨立性及真實來源仍須由可信研究資料另行證成。現有可攜 export 不轉為預測 manifest。",
+    "later_blocks": "p2 和 transfer 的當次閱讀在全域 cutoff 後，沒有當次 gaze 資格。只有已獨立封存的靜態文字及原合格歷史能進事先設計的後段預測；本輪沒有執行該預測。",
+    "replay": "source checkout 的 Windows PowerShell（Python 3.11.9）可執行 `python -X utf8 -B -c 'import json; from scripts.test_learner_workspace import WorkspaceTests; run = WorkspaceTests(); run.setUp(); run.finish(mixed=True); print(json.dumps(run.state[\"record\"]))' | python -X utf8 -B <verifier-file> --portable-record -`。source 指帶有上列三個 blob 的 portable workspace checkout。verifier 在整合樹獨立執行，不依賴該 checkout。",
+    "portable_record_receipt": {
+      "source": "由原有 LearnerWorkspaceStore 跑完既有測試路徑產生的全合成時間與作答。使用原有四段和十題，不持久化 export。",
+      "schema_version": "lexigaze-reading-record-v1",
+      "reading_blocks": 4,
+      "observations": 10,
+      "idk_observations": 1,
+      "global_cutoff_matches_first_block": true,
+      "blocks_started_at_or_after_cutoff": 3,
+      "predictor_status": "not_collected",
+      "research_evidence": false,
+      "content_integrity_status": "block_hashes_match",
+      "response_provenance_status": "unauthenticated",
+      "research_use_admission": "reject",
+      "existing_workspace_tests_passed": 20
+    }
+  },
+  "north_star_check": {
+    "level": "L0",
+    "causal_link_advanced": "可信的題目與作答時序 → 可審查的預測資料准入",
+    "evidence": "兩題 AI 微調、由原生 workspace 產生的全合成匯出及 T/P/Q 路徑軟體檢查。",
+    "claims_prohibited": "題目效度、人類作答結果、能力推論、預測表現、眼動增益、協助或學習成效。",
+    "gpu_status": "not_applicable",
+    "gpu_reason": "資料契約、來源時序、題目桌面檢查與小型軟體測試均用 CPU。",
+    "next_smallest_step": "用分離材料完成兩題盲審與裁決；有獨立有效資料與授權後再討論正式預測。"
+  },
+  "release_scope": "公開彙總保留題數、兩類修訂理由、審查狀態與准入規格。盲審題本、候選選項及裁決依據由研究端分別保管。"
+}

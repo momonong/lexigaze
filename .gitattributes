@@ -1,0 +1,28 @@
+# The experiment receipts hash the exact bytes, including original newlines.
+output/overnight-20261203/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+scripts/*20261203* -text whitespace=trailing-space,space-before-tab,cr-at-eol
+scripts/*_5090.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+scripts/verify_prediction_schema.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+scripts/test_verify_prediction_schema.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+scripts/overnight_gpu_telemetry.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+scripts/plot_overnight_experiments.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/research/overnight-item-review-20261203.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/research/webeye_gpu_evaluation_20261203.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/research/text_model_ablation_5090.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+OVERNIGHT_EXPERIMENT_REPORT_20261203.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+REPORT.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/research/evidence-2026-11-30.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/research/historical-source-locations.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+# Keep the exact evidence bytes available on Windows, macOS and Linux.
+output/afternoon-20261203/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+AFTERNOON_SUMMARY.md text eol=lf
+AGENT.md text eol=lf
+GEMINI.md text eol=lf
+PROJECT_OVERVIEW.md text eol=lf
+README.md text eol=lf
+docs/thesis_draft_l0_measurement_ceiling.md text eol=lf
+docs/research/webeye_line_crossing_analysis_20261203.md text eol=lf
+docs/research/time_horizon_leakage_verification.txt text eol=lf
+scripts/analyze_webeye_line_crossing.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+scripts/test_analyze_webeye_line_crossing.py -text whitespace=trailing-space,space-before-tab,cr-at-eol
+scripts/replay_time_horizon_admission.py -text whitespace=trailing-space,space-before-tab,cr-at-eol

@@ -1,0 +1,41 @@
+{
+  "seed": 29,
+  "cuda_start_utc": "2026-12-02T20:07:37.890+00:00",
+  "cuda_end_utc": "2026-12-02T20:07:39.401+00:00",
+  "wall_seconds": 1.5106914000352845,
+  "peak_allocated_bytes": 82635264,
+  "peak_reserved_bytes": 104857600,
+  "checkpoint": "seed-29.pt",
+  "checkpoint_sha256": "d8f86840e27654c73fc74df40e51a32663838c409c408c06ca06174c884e3c63",
+  "parameter_count": 11072,
+  "weight_delta_l1": 547.8013709485531,
+  "checkpoint_reload_logits_exact": true,
+  "optimizer_steps": 129,
+  "oom_retries": 0,
+  "epochs": [
+    {
+      "epoch": 1,
+      "updates": 43,
+      "mean_minibatch_loss": 5.579663077066111,
+      "wall_seconds": 0.4878592999884859,
+      "microbatch": 128
+    },
+    {
+      "epoch": 2,
+      "updates": 43,
+      "mean_minibatch_loss": 4.902989892072456,
+      "wall_seconds": 0.4884120998904109,
+      "microbatch": 128
+    },
+    {
+      "epoch": 3,
+      "updates": 43,
+      "mean_minibatch_loss": 3.9911442246547963,
+      "wall_seconds": 0.4846924999728799,
+      "microbatch": 128
+    }
+  ],
+  "supervised_presentations": 448530,
+  "supervised_presentations_per_epoch": 149510,
+  "windows_per_epoch": 5471
+}
